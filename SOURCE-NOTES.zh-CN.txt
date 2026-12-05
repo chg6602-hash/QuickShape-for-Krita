@@ -1,0 +1,44 @@
+停笔成形 · Tingbi 1.0.2 — 源码整理说明
+
+本次交付是新 Python 包 tingbi；不是将原 QuickShape 改名或删除署名。
+1.0.2 增加本项目独立编写的端点约束圆弧、规则半椭圆弧、一般椭圆弧拟合，
+端部走向和越界评分，以及椭圆弧解析采样、路径和仿射节点编辑。
+controller、tablet、history、stroke_input 等稳定输入模块保留 1.0.1 原文件。
+
+新写的模块：
+math2d.py：归一化数值运算、最小二乘和几何近似。
+model.py：形状模型与曲线表示。
+recognition.py：归一化圆/椭圆拟合、包围矩形、折角和三次曲线识别。
+editing.py：节点与几何约束。
+preferences.py：仅持久化形状勾选和灵敏度；首次读取旧版形状选择以便迁移。
+controller.py：输入观察、停笔状态、迟延提交、文档/图层/历史上下文检查。
+1.0.1 将全局输入过滤与局部窗口布局观察分开；加入重入保护，工具状态
+改为通过明确的工具动作缓存，不在数位笔事件中扫描原生界面。
+ui.py：原生 Qt 控件、主题调色板、候选栏和编辑节点。
+extension.py、__init__.py、runtime.py：Krita 注册及生命周期。
+render.py：有界连续笔画替换事务，沿用此前自编后端接口。
+
+保留的早期开发阶段修复实现：
+stroke_input.py：笔压缓存、弧长映射、微位移锁定。
+curves.py：解析圆锥曲线的亚像素精细采样。
+tablet.py：调用 Krita 自有笔刷引擎的指针接口桥接。
+coordinates.py：此前重写的原生视图矩阵转换（原名 transform.py）。
+history.py：此前自编的原生历史模型锚点。
+limits.py：此前自编的采样及绘制范围约束。
+其中 coordinates.py 的前身文件名在原项目中存在；本包保留的是此前修复时
+重写的原生矩阵实现。其余上述修复模块为早期开发阶段新增模块。
+
+移除原项目的运行实现：geometry、recognizer、shapes、nodes、tools、svg、
+canvas_hook、chooser、docker、handles、overlay、editor、settings、config、
+quick_shape 等旧模块均不随此包安装。新包不引用 quick_shape 或 quickshape。
+
+历史来源记录（旧包仅留在备份，不作为本包依赖）：
+https://github.com/pandoradiscoverer/quick-shape-krita
+原提交 b4000d471e0eb78e16ce70791ff87c38c53518aa，GPL-3.0-or-later。
+
+为保持项目长期修复工作的许可连续性，新代码继续以 GPL-3.0-or-later 发布。
+标准算法、Qt/Krita API 和标准许可证文本不构成独占原创声明。
+本说明记录实现来源，不把重构或字符串相似度检查当作法律上的净室认证。
+
+Python 插件由 Krita 运行源文件；发布流程编译检查全部模块并验证 ZIP 导入，
+无需重新编译 Krita 或附带二进制 DLL。包内不含缓存字节码和测试入口。

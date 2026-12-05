@@ -1,0 +1,229 @@
+{
+  "version": "1.0.2",
+  "offline_tests_passed": 38,
+  "native_qt_checks_passed": 39,
+  "native": {
+    "checks": [
+      {
+        "name": "椭圆弧原生路径起点 (0, 1.5)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (0, 1.5)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (0, 1.5)",
+        "passed": true,
+        "detail": 0.0005387820058342374
+      },
+      {
+        "name": "椭圆弧原生路径起点 (0, -3.141592653589793)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (0, -3.141592653589793)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (0, -3.141592653589793)",
+        "passed": true,
+        "detail": 0.0005451268690872535
+      },
+      {
+        "name": "椭圆弧原生路径起点 (0, 4.2)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (0, 4.2)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (0, 4.2)",
+        "passed": true,
+        "detail": 0.0006069404913069398
+      },
+      {
+        "name": "椭圆弧原生路径起点 (0.63, 1.5)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (0.63, 1.5)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (0.63, 1.5)",
+        "passed": true,
+        "detail": 0.0005387820058333492
+      },
+      {
+        "name": "椭圆弧原生路径起点 (0.63, -3.141592653589793)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (0.63, -3.141592653589793)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (0.63, -3.141592653589793)",
+        "passed": true,
+        "detail": 0.0005451268690865874
+      },
+      {
+        "name": "椭圆弧原生路径起点 (0.63, 4.2)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (0.63, 4.2)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (0.63, 4.2)",
+        "passed": true,
+        "detail": 0.0006069404913098264
+      },
+      {
+        "name": "椭圆弧原生路径起点 (1.5, 1.5)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (1.5, 1.5)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (1.5, 1.5)",
+        "passed": true,
+        "detail": 0.0005387820058337933
+      },
+      {
+        "name": "椭圆弧原生路径起点 (1.5, -3.141592653589793)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (1.5, -3.141592653589793)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (1.5, -3.141592653589793)",
+        "passed": true,
+        "detail": 0.0005451268690870315
+      },
+      {
+        "name": "椭圆弧原生路径起点 (1.5, 4.2)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧原生路径终点 (1.5, 4.2)",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "椭圆弧路径保持解析椭圆 (1.5, 4.2)",
+        "passed": true,
+        "detail": 0.0006069404913073839
+      },
+      {
+        "name": "原有圆弧路径保持一致 0.23",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "原有圆弧路径保持一致 -2.1",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "原有圆弧路径保持一致 1.7",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 controller.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 tablet.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 history.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 stroke_input.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 coordinates.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 preferences.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 extension.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "稳定输入模块未修改 ui.py",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "对比图已生成",
+        "passed": true,
+        "detail": null
+      }
+    ],
+    "errors": [],
+    "example": {
+      "before": {
+        "rms_px": 9.098924912569169,
+        "endpoint_shift_px": 25.263176966444522,
+        "kind": "arc"
+      },
+      "after": {
+        "rms_px": 7.486706035211148,
+        "endpoint_shift_px": 3.1776437161565096e-14,
+        "kind": "elliptic_arc"
+      }
+    },
+    "complete": true
+  },
+  "activation": "Save the current document and restart Krita after installation.",
+  "stability_modules_unchanged": [
+    "controller.py",
+    "tablet.py",
+    "history.py",
+    "stroke_input.py",
+    "coordinates.py",
+    "preferences.py",
+    "extension.py",
+    "ui.py"
+  ]
+}

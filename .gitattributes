@@ -1,0 +1,4 @@
+* text=auto eol=lf
+src/tingbi/*.py -text
+*.png binary
+*.zip binary

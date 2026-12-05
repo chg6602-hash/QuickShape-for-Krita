@@ -1,0 +1,27 @@
+{
+  "upstream_revision": "b4000d471e0eb78e16ce70791ff87c38c53518aa",
+  "upstream_python_files": 19,
+  "new_python_files": 17,
+  "matching_complete_function_bodies_60_ast_nodes_or_more": [],
+  "runtime_imports_old_package": false,
+  "sha256": {
+    "__init__.py": "75133d2099bf898ed4847f33c7317af0537f4e41739943ef36db0df87f45f372",
+    "controller.py": "92bfcf31bfc47f5b1770d5354b506b67803ef32109b96b75badf4dcd205bd193",
+    "coordinates.py": "b41915fbc3ca14827c31ee808f77807c53e6574dbe2ad23eafb8254fcaf18968",
+    "curves.py": "9a47a570d08ab272269f068452d808f2a7d96acac4248a412ee3c8c274e15f38",
+    "editing.py": "dd2ceda497c5dc4b24453f5fd9939c44376f2f376dacb44a2be4c6f9d4690e30",
+    "extension.py": "7c6cd7960c62b47f46eb693ccd499b23ad771c787204f49372ba14100359572c",
+    "history.py": "e9f498fe7c1e6d33c3ab81fad046056ef0341478dfa6417f0128a2aa81a330da",
+    "limits.py": "9904045646e37015e358dea7fb4f7d0963012afbf9f7bf6bcea3c8655a90e33a",
+    "math2d.py": "9b8e9daadbe5a726bdaca9a928d45a4c69ce88fc071ef3009ad52cac4fba0f90",
+    "model.py": "1652edcc1c7cbd27e634c4113e4d6d7d6e407ad6b98859b12eab9e54833bd5e3",
+    "preferences.py": "5fb99f62261bf098501b7d15f2fe54d915d68c73bd47357aebc7ed942c8eb267",
+    "recognition.py": "51dda461ac90942316b8f718749656d2a599a7e325d441f7dff113fe6ed67b3a",
+    "render.py": "31be28b3beec07d697e28cbd936c583baa3f15075b1c634b3d233af83fcad7f5",
+    "runtime.py": "7c44752afffdfa8d6cfdeb3658633540b8e3aa470e9ff01b3d95a46d74ef9945",
+    "stroke_input.py": "27ea4bcf1d8b12d27c4cce2e6940a50ad10f06f41d161f398c3c7ac7ee89794d",
+    "tablet.py": "d4237a449a4f1d706157ddb3eace9dc9436a04eafd22067ab00368c7c7f421d7",
+    "ui.py": "90923acffed0b4c64cdecf209eea597c51654cf7e7bf175da7875fc8251dc0b0"
+  },
+  "scope": "Exact function AST matching and runtime dependency checks; not a legal originality certification. See SOURCE-NOTES.zh-CN.txt."
+}

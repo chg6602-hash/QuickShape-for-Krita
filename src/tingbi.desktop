@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=tingbi
+X-Python-2-Compatible=false
+X-Krita-Manual=Manual.html
+Name=停笔成形 · Tingbi
+Name[zh_CN]=停笔成形 · Tingbi
+Comment=1.0.2 弧线识别优化；保留端点，区分圆弧和椭圆弧。
+Comment[zh_CN]=1.0.2 弧线识别优化；保留端点，区分圆弧和椭圆弧。
