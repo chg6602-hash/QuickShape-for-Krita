@@ -4,6 +4,12 @@ Krita 停笔形状修正插件。自由绘画后保持笔尖停住，出现预�
 
 **当前版本：1.0.2。已验证环境：Windows 64 位、Krita 5.3.4、Qt 5 / MinGW。**
 
+## 效果演示
+
+停笔修正、压感变化与节点调整的实际操作演示（约 27 秒）。
+
+https://github.com/user-attachments/assets/0c4c3321-7ce8-4cac-84d4-118fe66cab74
+
 ## 下载与安装
 
 从 [Releases 下载最新版](https://github.com/chg6602-hash/tingbi-krita/releases/latest)，选择 **`Tingbi-Krita-Install.zip`**。
