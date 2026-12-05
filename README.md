@@ -31,24 +31,6 @@ GitHub 自动提供的 **Source code** 压缩包用于查看和开发源码。�
 
 界面使用 Krita 停靠面板与原生 Qt 控件；自绘区域从当前主题调色板取色。
 
-## 开发与验证
-
-运行离线测试，仅需 Python 3：
-
-```console
-python -m unittest discover -s tests -v
-```
-
-构建可导入的插件安装包：
-
-```console
-python tools/build.py --output dist
-```
-
-构建脚本编译检查所有模块并运行测试；检测到本机 Krita 导入器时，会在临时目录验证首次与覆盖安装。源码由 Krita 自带 Python 加载，不需要编译 Krita 或另外分发 DLL。
-
-1.0.2 已通过 **38 项离线测试和 39 项独立 Krita Script Runner / Qt 检查**。本次保留了 1.0.1 中已经过真实数位板验证的输入处理模块，详见 [验证说明](VALIDATION.zh-CN.txt) 和 [检查记录](validation/arc-checks.json)。
-
 ## 反馈
 
 遇到问题时，请通过 Issues 提供 Krita 版本、操作系统、使用的笔刷、复现步骤，以及问题发生在普通绘画还是停笔成形之后。
