@@ -6,7 +6,7 @@ Krita 停笔形状修正插件。自由绘画后保持笔尖停住，出现预�
 
 ## 效果演示
 
-停笔修正、压感变化与节点调整的实际操作演示（约 27 秒）。
+停笔修正、压感变化、节点调整以及撤回
 
 https://github.com/user-attachments/assets/0c4c3321-7ce8-4cac-84d4-118fe66cab74
 
