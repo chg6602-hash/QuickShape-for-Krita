@@ -1,0 +1,736 @@
+{
+  "checks": [
+    {
+      "name": "independent canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "0 preview uses native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 held motion renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 held motion preserves one undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 line start fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 release reuses exact last native frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 captured native image matches final canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node dragging renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 routed pen/mouse grips remain active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node release keeps native preview pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "1 preview uses native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 held motion renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 held motion preserves one undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 release reuses exact last native frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 captured native image matches final canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node dragging renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 routed pen/mouse grips remain active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node release keeps native preview pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "2 preview uses native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 held motion renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 held motion preserves one undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 rectangle upright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 release reuses exact last native frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 captured native image matches final canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node dragging renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 routed pen/mouse grips remain active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node release keeps native preview pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "3 preview uses native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 held motion renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 held motion preserves one undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 line start fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 release reuses exact last native frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 captured native image matches final canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node dragging renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 routed pen/mouse grips remain active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node release keeps native preview pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "4 preview uses native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 held motion renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 held motion preserves one undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 release reuses exact last native frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 captured native image matches final canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node dragging renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 routed pen/mouse grips remain active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node release keeps native preview pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "5 preview uses native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 held motion renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 held motion preserves one undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 rectangle upright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 release reuses exact last native frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 captured native image matches final canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node dragging renders native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node preview is native layer result",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 routed pen/mouse grips remain active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node release keeps native preview pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 one undo restores blank",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "stage": "draw",
+  "managers": 0,
+  "cases": [
+    "tablet line",
+    "tablet ellipse",
+    "tablet rectangle",
+    "mouse line",
+    "tablet circle",
+    "tablet square"
+  ],
+  "case_index": 5,
+  "brush_cases": [
+    {
+      "preset": "b) Basic-5 Size",
+      "size": 24.0,
+      "opacity": 0.35
+    },
+    {
+      "preset": "moo-ink-comb",
+      "size": 27.0,
+      "opacity": 0.44999999999999996
+    },
+    {
+      "preset": "b) Basic-5 Size",
+      "size": 30.0,
+      "opacity": 0.55
+    },
+    {
+      "preset": "moo-ink-comb",
+      "size": 33.0,
+      "opacity": 0.65
+    },
+    {
+      "preset": "b) Basic-5 Size",
+      "size": 36.0,
+      "opacity": 0.75
+    },
+    {
+      "preset": "moo-ink-comb",
+      "size": 39.0,
+      "opacity": 0.85
+    }
+  ],
+  "mouse_source": "native Node.paintPath; remainder uses Qt mouse events",
+  "preview_geometry": {
+    "median_ms": 152.3017999716103,
+    "p95_ms": 180.5686999578029,
+    "max_ms": 188.0569999339059,
+    "count": 60
+  },
+  "motion_handler": {
+    "median_ms": 0.2044999855570495,
+    "p95_ms": 21.887099952436984,
+    "max_ms": 25.773600093089044,
+    "count": 60
+  },
+  "native_replay": {
+    "median_ms": 42.88454999914393,
+    "p95_ms": 73.84720002301037,
+    "max_ms": 77.16099999379367,
+    "count": 66
+  },
+  "background_capture_count": 0,
+  "success": true
+}

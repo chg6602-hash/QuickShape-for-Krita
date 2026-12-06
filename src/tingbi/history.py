@@ -49,13 +49,13 @@ class History:
             None,
         )
 
-    def goto(self, row):
+    def goto(self, row, wait_ms=30):
         from .render import settle
 
         if Krita.instance().activeDocument() != self.document:
             raise RuntimeError("撤销目标画布已切换")
         self.document.waitForDone()
-        settle(10)
+        settle(min(10, wait_ms))
         if row < 0 or row >= self.view.model().rowCount():
             raise RuntimeError("撤销历史已变化")
         # Invoke the model's native slot directly. Changing its selection model
@@ -69,7 +69,9 @@ class History:
             Q_ARG(QModelIndex, model.index(row, 0)),
         )
         self.document.waitForDone()
-        settle(30)
+        settle(wait_ms)
+        if wait_ms == 0 and self.cursor() != row:
+            settle(20)
         if self.cursor() != row:
             raise RuntimeError("Krita 未能切换到指定撤销位置")
 
@@ -80,6 +82,23 @@ class Group:
     length: int
     start_token: int
     end_token: int
+    before_layer_uid: object = None
+    after_layer_uid: object = None
+
+    def restore_layer(self, direction, only_if_missing=False):
+        # Native merge replaces the layer. Undo can restore its pixels and row
+        # selection while leaving the paint target empty; reactivate the live
+        # node through Krita so its tools and layer controls update together.
+        uid = self.before_layer_uid if direction < 0 else self.after_layer_uid
+        if uid is None:
+            return
+        current = self.document.activeNode()
+        if only_if_missing and current is not None:
+            if self.document.nodeByUniqueID(current.uniqueId()) is not None:
+                return
+        node = self.document.nodeByUniqueID(uid)
+        if node is not None and (current is None or current.uniqueId() != uid):
+            self.document.setActiveNode(node)
 
     def locate(self, history):
         model = history.view.model()
@@ -106,11 +125,16 @@ class StrokeGroups:
                 )
                 self.actions.append(action)
 
-    def register(self, history, start, end):
+    def register(self, history, start, end, before_layer_uid=None, after_layer_uid=None):
         if end <= start:
             raise RuntimeError("原生绘图没有产生可撤销笔画")
         group = Group(
-            history.document, end - start, history.token(start), history.token(end)
+            history.document,
+            end - start,
+            history.token(start),
+            history.token(end),
+            before_layer_uid,
+            after_layer_uid,
         )
         if group.end_token is None or group.start_token is None:
             raise RuntimeError("原生撤销历史缺少命令标识")
@@ -153,8 +177,14 @@ class StrokeGroups:
                     self.busy = True
                     try:
                         history.goto(span[0] if direction < 0 else span[1])
+                        group.restore_layer(direction)
                     finally:
                         self.busy = False
+                    break
+                if span and current == (span[0] if direction < 0 else span[1]):
+                    # A deferred native undo may already have reached the end.
+                    # Do not steal a new, valid selection during the retry.
+                    group.restore_layer(direction, only_if_missing=True)
                     break
         except (RuntimeError, AttributeError):
             # Changed/closed history is never traversed using stale row numbers.

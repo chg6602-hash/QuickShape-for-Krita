@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ActionCollection version="2" name="Scripts">
   <Actions category="Scripts">
-    <text>停笔成形</text>
+    <text>停笔成型</text>
     <Action name="tingbi_show_panel">
-      <text>停笔成形：识别设置</text>
+      <text>停笔成型：识别设置</text>
       <toolTip>显示形状勾选和灵敏度</toolTip>
       <activationFlags>0</activationFlags>
       <activationConditions>0</activationConditions>

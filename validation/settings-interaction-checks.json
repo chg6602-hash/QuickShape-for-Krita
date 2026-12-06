@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "name": "registered settings docker exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "registered menu action is enabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "settings docker can be hidden 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "menu reopens settings docker 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "settings docker can be hidden 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "menu reopens settings docker 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "settings docker can be hidden 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "menu reopens settings docker 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shape choices and sensitivity are visible",
+      "passed": true,
+      "detail": {
+        "checkboxes": 9
+      }
+    },
+    {
+      "name": "sensitivity control is enabled and synchronized",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing settings are preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "document and undo history are unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "panel_wrapper": "ShapePanel",
+  "success": true
+}

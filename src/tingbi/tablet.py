@@ -8,7 +8,7 @@ import ctypes
 from pathlib import Path
 from PyQt5 import sip
 from PyQt5.QtCore import QCoreApplication, QEvent, QPoint, QPointF, Qt
-from PyQt5.QtGui import QTabletEvent, QEnterEvent
+from PyQt5.QtGui import QTabletEvent, QEnterEvent, QMouseEvent
 from PyQt5.QtWidgets import QApplication, QComboBox
 from krita import Krita
 from . import runtime
@@ -86,7 +86,48 @@ def active_canvas():
     return sip.wrapinstance(widget, QWidget) if widget else None
 
 
-def paint_stroke(canvas, samples, profile):
+def finish_source_stroke(canvas, point, profile, tablet=True):
+    """End Krita's source stroke while the physical pointer remains pressed.
+
+    Use the normal canvas dispatcher so its input action also leaves drawing
+    mode. The controller owns and consumes the remainder of this gesture.
+    """
+    position = QPointF(*point)
+    global_position = position + QPointF(canvas.mapToGlobal(QPoint()))
+    if tablet:
+        device, pointer, identity = profile.tablet
+        event = QTabletEvent(
+            QEvent.TabletRelease,
+            position,
+            global_position,
+            device,
+            pointer,
+            0.0,
+            0,
+            0,
+            0.0,
+            0.0,
+            0,
+            Qt.NoModifier,
+            identity,
+            Qt.LeftButton,
+            Qt.NoButton,
+        )
+    else:
+        event = QMouseEvent(
+            QEvent.MouseButtonRelease,
+            position,
+            global_position,
+            Qt.LeftButton,
+            Qt.NoButton,
+            Qt.NoModifier,
+        )
+    event.setTimestamp(profile.timestamp & 0xFFFFFFFF)
+    event.setAccepted(False)
+    QApplication.sendEvent(canvas, event)
+
+
+def paint_stroke(canvas, samples, profile, interactive=False):
     global _last_timestamp
     if len(samples) < 2:
         raise ValueError("连续笔画采样不足")
@@ -147,8 +188,10 @@ def paint_stroke(canvas, samples, profile):
     try:
         if controller:
             controller._replaying = True
-        app.action("KritaShape/KisToolBrush").trigger()
-        canvas.setFocus(Qt.OtherFocusReason)
+        if not interactive or switched:
+            app.action("KritaShape/KisToolBrush").trigger()
+        if not interactive:
+            canvas.setFocus(Qt.OtherFocusReason)
         for widget in QApplication.allWidgets():
             if (
                 isinstance(widget, QComboBox)

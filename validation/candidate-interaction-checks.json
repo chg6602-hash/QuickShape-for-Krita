@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "name": "editable native ellipse is available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "candidate pen press captures without starting a canvas stroke",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pen release switches actual editable shape",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "switch writes changed native brush pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "switch keeps shape editing active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pen can switch repeatedly 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pen can switch repeatedly 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dragging out cancels selection on a real canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected candidate uses Krita theme highlight",
+      "passed": true,
+      "detail": {
+        "expected": "#ffa200",
+        "actual": "#ffa200"
+      }
+    },
+    {
+      "name": "candidate matches layer docker highlight color",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pen can close candidate editing",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "success": true
+}

@@ -1,0 +1,16 @@
+{
+  "layer_style_length": 0,
+  "document_undo_api": [],
+  "application_active_api": [
+    "activeDocument",
+    "activeWindow",
+    "setActiveDocument"
+  ],
+  "has_undo_action": false,
+  "exact_pixels": true,
+  "name_preserved": true,
+  "label_preserved": true,
+  "layer_count": 2,
+  "original_uid": "PyQt5.QtCore.QUuid('{00862ccb-8790-4ef2-a6e6-ef920fbc3173}')",
+  "merged_uid": "PyQt5.QtCore.QUuid('{f5760787-72b0-4a26-9235-0a2afa535d92}')"
+}

@@ -1,0 +1,2013 @@
+{
+  "checks": [
+    {
+      "name": "at least two brush textures available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw stroke has one history command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw stroke has one history command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw stroke has one history command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw stroke has one history command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw stroke has one history command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw stroke has one history command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "successive edit reuses source texture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse texture commit succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ellipse release does not replay native brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "committed visible pixels match preview raster",
+      "passed": true,
+      "detail": {
+        "max_premultiplied_channel_error": 0
+      }
+    },
+    {
+      "name": "unrelated layer content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "layer name and label preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no extra active layer remains",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one undo removes entire edited ellipse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo restores original layer metadata and marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one redo restores the same pixels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo retains layer anchor identity",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "brushes": [
+    "b) Basic-5 Size",
+    "b) Basic-5 Size Opacity",
+    "moo-ink-comb"
+  ],
+  "cases": [
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 0.72,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 1.83,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": -1.4,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 3.25,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 6.75,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 0.72,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 1.83,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": -1.4,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 3.25,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 6.75,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 0.72,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 1.83,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": -1.4,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 3.25,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 6.75,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 0.72,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 1.83,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": -1.4,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 3.25,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "b) Basic-5 Size Opacity",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 6.75,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 0.72,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 1.83,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": -1.4,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 3.25,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 1.0,
+      "canvas_rotation": 0.0,
+      "ellipse_rotation_delta": 6.75,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 0.72,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 1.83,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": -1.4,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 3.25,
+      "scale_x": 1.2,
+      "scale_y": 0.8,
+      "visible_pixels_exact": true
+    },
+    {
+      "brush": "moo-ink-comb",
+      "zoom": 0.65,
+      "canvas_rotation": 27.0,
+      "ellipse_rotation_delta": 6.75,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "visible_pixels_exact": true
+    }
+  ],
+  "success": true,
+  "max_visible_premultiplied_channel_error": 0,
+  "raw_rgba_difference_including_transparent_colors": {
+    "max": 90,
+    "count": 12,
+    "max_alpha": 0,
+    "alpha_count": 0,
+    "bounds": [
+      478,
+      230,
+      869,
+      899
+    ],
+    "actual_pixels": 19433,
+    "expected_pixels": 19433
+  }
+}

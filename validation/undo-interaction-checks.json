@@ -1,0 +1,884 @@
+{
+  "checks": [
+    {
+      "name": "rotated ellipse committed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "native layer controls found",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "commit keeps controls enabled",
+      "passed": true,
+      "detail": {
+        "active_uid": "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+        "active_live": true,
+        "selected": [
+          [
+            "undo paint target",
+            "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+            true
+          ]
+        ],
+        "blend_enabled": true,
+        "opacity_enabled": true
+      }
+    },
+    {
+      "name": "redo reactivates committed layer",
+      "passed": true,
+      "detail": {
+        "active_uid": "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+        "active_live": true,
+        "selected": [
+          [
+            "undo paint target",
+            "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+            true
+          ]
+        ],
+        "blend_enabled": true,
+        "opacity_enabled": true
+      }
+    },
+    {
+      "name": "undo closes shape editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo returns to original live paint layer",
+      "passed": true,
+      "detail": {
+        "active_uid": "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+        "active_live": true,
+        "selected": [
+          [
+            "undo paint target",
+            "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+            true
+          ]
+        ],
+        "blend_enabled": true,
+        "opacity_enabled": true
+      }
+    },
+    {
+      "name": "undo keeps layer controls enabled",
+      "passed": true,
+      "detail": {
+        "active_uid": "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+        "active_live": true,
+        "selected": [
+          [
+            "undo paint target",
+            "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+            true
+          ]
+        ],
+        "blend_enabled": true,
+        "opacity_enabled": true
+      }
+    },
+    {
+      "name": "undo completes one logical stroke",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "redo keeps layer controls enabled",
+      "passed": true,
+      "detail": {
+        "active_uid": "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+        "active_live": true,
+        "selected": [
+          [
+            "undo paint target",
+            "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+            true
+          ]
+        ],
+        "blend_enabled": true,
+        "opacity_enabled": true
+      }
+    },
+    {
+      "name": "new tablet stroke paints immediately after undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new tablet stroke uses the restored original layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native opacity control changes the restored layer",
+      "passed": true,
+      "detail": {
+        "before": 255,
+        "after": 161
+      }
+    },
+    {
+      "name": "multiply entry found",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native blending control changes the restored layer",
+      "passed": true,
+      "detail": {
+        "before": "normal",
+        "after": "multiply"
+      }
+    }
+  ],
+  "errors": [],
+  "controls": {
+    "combos": [
+      [
+        "cmbComposite",
+        "KisCompositeOpComboBox",
+        true
+      ],
+      [
+        "",
+        "QComboBox",
+        true
+      ]
+    ],
+    "opacity": [
+      [
+        "opacityLabel",
+        "QLabel",
+        true
+      ],
+      [
+        "doubleOpacity",
+        "KisDoubleSliderSpinBox",
+        true
+      ]
+    ]
+  },
+  "after_commit": {
+    "active_uid": "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+    "active_live": true,
+    "selected": [
+      [
+        "undo paint target",
+        "PyQt5.QtCore.QUuid('{31ebb202-f0f2-49ff-a61e-6bad8f2f5c64}')",
+        true
+      ]
+    ],
+    "blend_enabled": true,
+    "opacity_enabled": true
+  },
+  "before_fix_undo": {
+    "active_uid": null,
+    "active_live": false,
+    "selected": [
+      [
+        "undo paint target",
+        "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+        true
+      ]
+    ],
+    "blend_enabled": false,
+    "opacity_enabled": false
+  },
+  "after_fixed_undo": {
+    "active_uid": "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+    "active_live": true,
+    "selected": [
+      [
+        "undo paint target",
+        "PyQt5.QtCore.QUuid('{91739631-d98a-4252-be2c-af6ae3b3ff9c}')",
+        true
+      ]
+    ],
+    "blend_enabled": true,
+    "opacity_enabled": true
+  },
+  "opacity_methods": [
+    "setValue(double)"
+  ],
+  "blend_choices": [
+    [
+      0,
+      "常用 (显示勾选项)"
+    ],
+    [
+      1,
+      "亮度 (HSL)"
+    ],
+    [
+      2,
+      "划分 = 除去"
+    ],
+    [
+      3,
+      "变亮"
+    ],
+    [
+      4,
+      "变暗"
+    ],
+    [
+      5,
+      "叠加"
+    ],
+    [
+      6,
+      "擦除"
+    ],
+    [
+      7,
+      "明度"
+    ],
+    [
+      8,
+      "柔光 (SVG)"
+    ],
+    [
+      9,
+      "正常"
+    ],
+    [
+      10,
+      "正片叠底 = 相乘"
+    ],
+    [
+      11,
+      "滤色"
+    ],
+    [
+      12,
+      "相加 = 线性减淡 = 添加"
+    ],
+    [
+      13,
+      "线性加深"
+    ],
+    [
+      14,
+      "颜色"
+    ],
+    [
+      15,
+      "颜色减淡"
+    ],
+    [
+      16,
+      "饱和度"
+    ],
+    [
+      17,
+      "HSI 颜色调整 (分类)"
+    ],
+    [
+      18,
+      "亮度 (HSI)"
+    ],
+    [
+      19,
+      "提高亮度 (HSI)"
+    ],
+    [
+      20,
+      "提高饱和度 (HSI)"
+    ],
+    [
+      21,
+      "色相 (HSI)"
+    ],
+    [
+      22,
+      "降低亮度 (HSI)"
+    ],
+    [
+      23,
+      "降低饱和度 (HSI)"
+    ],
+    [
+      24,
+      "颜色 (HSI)"
+    ],
+    [
+      25,
+      "饱和度 (HSI)"
+    ],
+    [
+      26,
+      "HSL 颜色调整 (分类)"
+    ],
+    [
+      27,
+      "亮度 (HSL)"
+    ],
+    [
+      28,
+      "提高亮度 (HSL)"
+    ],
+    [
+      29,
+      "提高饱和度 (HSL)"
+    ],
+    [
+      30,
+      "色相 (HSL)"
+    ],
+    [
+      31,
+      "降低亮度 (HSL)"
+    ],
+    [
+      32,
+      "降低饱和度 (HSL)"
+    ],
+    [
+      33,
+      "颜色 (HSL)"
+    ],
+    [
+      34,
+      "饱和度 (HSL)"
+    ],
+    [
+      35,
+      "HSV 颜色调整 (分类)"
+    ],
+    [
+      36,
+      "提高明度 (HSV)"
+    ],
+    [
+      37,
+      "提高饱和度 (HSV)"
+    ],
+    [
+      38,
+      "明度 (HSV)"
+    ],
+    [
+      39,
+      "色相 (HSV)"
+    ],
+    [
+      40,
+      "降低明度 (HSV)"
+    ],
+    [
+      41,
+      "降低饱和度 (HSV)"
+    ],
+    [
+      42,
+      "颜色 (HSV)"
+    ],
+    [
+      43,
+      "饱和度 (HSV)"
+    ],
+    [
+      44,
+      "HSY 颜色调整 (分类)"
+    ],
+    [
+      45,
+      "提高明度"
+    ],
+    [
+      46,
+      "提高饱和度"
+    ],
+    [
+      47,
+      "明度"
+    ],
+    [
+      48,
+      "着色"
+    ],
+    [
+      49,
+      "色相"
+    ],
+    [
+      50,
+      "降低明度"
+    ],
+    [
+      51,
+      "降低饱和度"
+    ],
+    [
+      52,
+      "颜色"
+    ],
+    [
+      53,
+      "饱和度"
+    ],
+    [
+      54,
+      "二元逻辑 (分类)"
+    ],
+    [
+      55,
+      "AND - 与"
+    ],
+    [
+      56,
+      "CONVERSE - 反蕴含"
+    ],
+    [
+      57,
+      "IMPLICATION - 蕴含"
+    ],
+    [
+      58,
+      "NAND - 与非"
+    ],
+    [
+      59,
+      "NOR - 或非"
+    ],
+    [
+      60,
+      "NOT CONVERSE - 反非蕴含"
+    ],
+    [
+      61,
+      "NOT IMPLICATION - 非蕴含"
+    ],
+    [
+      62,
+      "OR - 或"
+    ],
+    [
+      63,
+      "XNOR - 双条件"
+    ],
+    [
+      64,
+      "XOR - 异或"
+    ],
+    [
+      65,
+      "二次方 (分类)"
+    ],
+    [
+      66,
+      "冷却"
+    ],
+    [
+      67,
+      "冷却-反射"
+    ],
+    [
+      68,
+      "加热"
+    ],
+    [
+      69,
+      "加热-发光"
+    ],
+    [
+      70,
+      "加热-发光与冷却-反射结合"
+    ],
+    [
+      71,
+      "反射"
+    ],
+    [
+      72,
+      "反射-冷却"
+    ],
+    [
+      73,
+      "发光"
+    ],
+    [
+      74,
+      "发光-加热"
+    ],
+    [
+      75,
+      "其他​​ (分类)"
+    ],
+    [
+      76,
+      "凹凸贴图"
+    ],
+    [
+      77,
+      "切线空间法线贴图"
+    ],
+    [
+      78,
+      "合并法线贴图"
+    ],
+    [
+      79,
+      "复制"
+    ],
+    [
+      80,
+      "复制红通道"
+    ],
+    [
+      81,
+      "复制绿通道"
+    ],
+    [
+      82,
+      "复制蓝通道"
+    ],
+    [
+      83,
+      "溶解"
+    ],
+    [
+      84,
+      "取模运算 (分类)"
+    ],
+    [
+      85,
+      "取余运算"
+    ],
+    [
+      86,
+      "取余运算 - 连续"
+    ],
+    [
+      87,
+      "取模运算"
+    ],
+    [
+      88,
+      "取模运算 - 连续"
+    ],
+    [
+      89,
+      "取模运算偏移"
+    ],
+    [
+      90,
+      "取模运算偏移 - 连续"
+    ],
+    [
+      91,
+      "变亮 (分类)"
+    ],
+    [
+      92,
+      "P-范数 A"
+    ],
+    [
+      93,
+      "P-范数 B"
+    ],
+    [
+      94,
+      "亮光"
+    ],
+    [
+      95,
+      "亮光 HDR"
+    ],
+    [
+      96,
+      "伽马变亮"
+    ],
+    [
+      97,
+      "伽马照明"
+    ],
+    [
+      98,
+      "发光 (SAI)"
+    ],
+    [
+      99,
+      "变亮"
+    ],
+    [
+      100,
+      "平光"
+    ],
+    [
+      101,
+      "平缓减淡"
+    ],
+    [
+      102,
+      "强光"
+    ],
+    [
+      103,
+      "柔光 (IFS Illusions)"
+    ],
+    [
+      104,
+      "柔光 (Pegtop-Delphi) = 模糊光"
+    ],
+    [
+      105,
+      "柔光 (Photoshop)"
+    ],
+    [
+      106,
+      "柔光 (SVG)"
+    ],
+    [
+      107,
+      "浅色 = 取较浅色"
+    ],
+    [
+      108,
+      "滤色"
+    ],
+    [
+      109,
+      "点光"
+    ],
+    [
+      110,
+      "着色 (IFS Illusions)"
+    ],
+    [
+      111,
+      "线性光 = 图章"
+    ],
+    [
+      112,
+      "线性减淡 = 添加 = 相加"
+    ],
+    [
+      113,
+      "超强光"
+    ],
+    [
+      114,
+      "雾状变亮 (IFS Illusions)"
+    ],
+    [
+      115,
+      "颜色减淡"
+    ],
+    [
+      116,
+      "颜色减淡 HDR"
+    ],
+    [
+      117,
+      "变暗 (分类)"
+    ],
+    [
+      118,
+      "伽马变暗"
+    ],
+    [
+      119,
+      "变暗"
+    ],
+    [
+      120,
+      "平缓加深"
+    ],
+    [
+      121,
+      "深色 = 取较深色"
+    ],
+    [
+      122,
+      "线性加深"
+    ],
+    [
+      123,
+      "阴影 (IFS Illusions)"
+    ],
+    [
+      124,
+      "雾状变暗 (IFS Illusions)"
+    ],
+    [
+      125,
+      "颜色加深 = 加深"
+    ],
+    [
+      126,
+      "数学运算 (分类)"
+    ],
+    [
+      127,
+      "减去"
+    ],
+    [
+      128,
+      "减去反相值"
+    ],
+    [
+      129,
+      "划分 = 除去"
+    ],
+    [
+      130,
+      "正片叠底 = 相乘"
+    ],
+    [
+      131,
+      "相加 = 线性减淡 = 添加"
+    ],
+    [
+      132,
+      "负片 (分类)"
+    ],
+    [
+      133,
+      "减去平方根"
+    ],
+    [
+      134,
+      "反正切值"
+    ],
+    [
+      135,
+      "取反"
+    ],
+    [
+      136,
+      "差值"
+    ],
+    [
+      137,
+      "排除"
+    ],
+    [
+      138,
+      "等效值"
+    ],
+    [
+      139,
+      "颜色混合 (分类)"
+    ],
+    [
+      140,
+      "Lambert 光照 (伽马 2.2)"
+    ],
+    [
+      141,
+      "Lambert 光照 (线性)"
+    ],
+    [
+      142,
+      "几何平均"
+    ],
+    [
+      143,
+      "半影 A = 柔和减淡"
+    ],
+    [
+      144,
+      "半影 B = 柔和加深"
+    ],
+    [
+      145,
+      "半影 C"
+    ],
+    [
+      146,
+      "半影 D"
+    ],
+    [
+      147,
+      "叠加"
+    ],
+    [
+      148,
+      "实色混合 (Photoshop)"
+    ],
+    [
+      149,
+      "实色混合 = 明暗 (SAI)"
+    ],
+    [
+      150,
+      "实色混合 HDR"
+    ],
+    [
+      151,
+      "实色混合柔和 (Photoshop)"
+    ],
+    [
+      152,
+      "平行"
+    ],
+    [
+      153,
+      "强光叠加"
+    ],
+    [
+      154,
+      "强光叠加 HDR"
+    ],
+    [
+      155,
+      "插值"
+    ],
+    [
+      156,
+      "插值 - 二次"
+    ],
+    [
+      157,
+      "擦除"
+    ],
+    [
+      158,
+      "正常"
+    ],
+    [
+      159,
+      "目标内部"
+    ],
+    [
+      160,
+      "目标在上"
+    ],
+    [
+      161,
+      "相加减半"
+    ],
+    [
+      162,
+      "背后"
+    ],
+    [
+      163,
+      "覆盖较不透明色"
+    ],
+    [
+      164,
+      "透明度变暗"
+    ],
+    [
+      165,
+      "颗粒合并 (相加变深)"
+    ],
+    [
+      166,
+      "颗粒抽取 (减去变浅)"
+    ],
+    [
+      167,
+      "马克笔"
+    ]
+  ],
+  "success": true
+}

@@ -318,7 +318,7 @@ def _error(form, points, closed):
     return error
 
 
-def recognize(points, allowed=None, sensitivity=50):
+def recognize(points, allowed=None, sensitivity=50, axis_angle=0.0):
     """Rank valid, enabled interpretations; coordinates are canvas logical pixels."""
     from .model import FAMILIES
 
@@ -408,6 +408,17 @@ def recognize(points, allowed=None, sensitivity=50):
             penalty = 0.004
         if f.kind == "polygon":
             penalty += max(0, len(f.vertices) - 4) * 0.003
+        # Rank the original fit first so straightening a near-upright rectangle
+        # does not make an unconstrained quadrilateral win instead.
+        if f.kind == "rect":
+            quarter = math.pi / 2
+            upright = axis_angle + round((f.angle - axis_angle) / quarter) * quarter
+            tolerance = math.radians(8 + 0.08 * max(0, min(100, sensitivity)))
+            if abs(f.angle - upright) <= tolerance:
+                f = rectangle(
+                    f.center, 2 * f.rx, 2 * f.ry, upright, f.family == "square"
+                )
+                penalty -= 0.012
         f = replace(
             f,
             error=error,

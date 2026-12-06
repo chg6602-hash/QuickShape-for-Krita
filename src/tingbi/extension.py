@@ -21,15 +21,24 @@ class TingbiExtension(Extension):
 
     def createActions(self, window):
         action = window.createAction(
-            "tingbi_show_panel", "停笔成形：识别设置", "tools/scripts"
+            "tingbi_show_panel", "停笔成型：识别设置", "tools/scripts"
         )
-        action.triggered.connect(lambda checked=False: self.show_panel(window))
+        # createActions receives a temporary LibKis Window wrapper. Keeping it
+        # in a callback can outlive its C++ object after startup.
+        action.triggered.connect(self.show_panel)
         QTimer.singleShot(0, runtime.owner.attach_window)
 
-    def show_panel(self, window):
-        for panel in window.qwindow().findChildren(ShapePanel):
-            panel.show()
-            panel.raise_()
+    def show_panel(self, checked=False):
+        window = Krita.instance().activeWindow()
+        if window is None:
+            return
+        # The stable registered id also works when SIP exposes a native docker
+        # wrapper rather than its Python ShapePanel subclass.
+        for panel in window.dockers():
+            if panel.objectName() == "tingbi_panel":
+                panel.show()
+                panel.raise_()
+                return
 
 
 def register():

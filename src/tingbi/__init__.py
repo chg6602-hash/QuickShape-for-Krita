@@ -1,4 +1,4 @@
-"""停笔成形 · Tingbi. Geometry modules can also be tested outside Krita."""
+"""QuickShape for Krita · 停笔成型. Geometry modules can also be tested outside Krita."""
 
 try:
     import krita

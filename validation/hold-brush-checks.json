@@ -1,0 +1,377 @@
+{
+  "checks": [
+    {
+      "name": "independent canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line corrected before physical release",
+      "passed": true,
+      "detail": {
+        "failed": false,
+        "cursor": 2,
+        "base": 1
+      }
+    },
+    {
+      "name": "line recognized expected kind",
+      "passed": true,
+      "detail": "line"
+    },
+    {
+      "name": "line held drag changes fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line raw pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line only one native undo command",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "line drawn layer changes without release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line start fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line release drift leaves pixels unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line one undo restores blank",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "ellipse capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse corrected before physical release",
+      "passed": true,
+      "detail": {
+        "failed": false,
+        "cursor": 2,
+        "base": 1
+      }
+    },
+    {
+      "name": "ellipse recognized expected kind",
+      "passed": true,
+      "detail": "ellipse"
+    },
+    {
+      "name": "ellipse held drag changes fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse raw pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse only one native undo command",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "ellipse drawn layer changes without release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse release drift leaves pixels unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse one undo restores blank",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "rect capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect corrected before physical release",
+      "passed": true,
+      "detail": {
+        "failed": false,
+        "cursor": 2,
+        "base": 1
+      }
+    },
+    {
+      "name": "rect recognized expected kind",
+      "passed": true,
+      "detail": "rect"
+    },
+    {
+      "name": "rect held drag changes fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect raw pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect only one native undo command",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "rect drawn layer changes without release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rectangle snaps upright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect release drift leaves pixels unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect one undo restores blank",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "line capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line corrected before physical release",
+      "passed": true,
+      "detail": {
+        "failed": false,
+        "cursor": 2,
+        "base": 1
+      }
+    },
+    {
+      "name": "line recognized expected kind",
+      "passed": true,
+      "detail": "line"
+    },
+    {
+      "name": "line held drag changes fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line raw pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line only one native undo command",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "line drawn layer changes without release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line start fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line release drift leaves pixels unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "line one undo restores blank",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "ellipse capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse corrected before physical release",
+      "passed": true,
+      "detail": {
+        "failed": false,
+        "cursor": 2,
+        "base": 1
+      }
+    },
+    {
+      "name": "ellipse recognized expected kind",
+      "passed": true,
+      "detail": "ellipse"
+    },
+    {
+      "name": "ellipse held drag changes fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse raw pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse only one native undo command",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "ellipse drawn layer changes without release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "circle remains round during held resize",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse release drift leaves pixels unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ellipse one undo restores blank",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "rect capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect corrected before physical release",
+      "passed": true,
+      "detail": {
+        "failed": false,
+        "cursor": 2,
+        "base": 1
+      }
+    },
+    {
+      "name": "rect recognized expected kind",
+      "passed": true,
+      "detail": "rect"
+    },
+    {
+      "name": "rect held drag changes fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect raw pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect only one native undo command",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "rect drawn layer changes without release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rectangle snaps upright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "square remains square during held resize",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect release drift leaves pixels unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rect one undo restores blank",
+      "passed": true,
+      "detail": 1
+    }
+  ],
+  "errors": [],
+  "stage": "draw",
+  "managers": 0,
+  "cases": [
+    "tablet line",
+    "tablet ellipse",
+    "tablet rectangle",
+    "mouse line",
+    "tablet circle",
+    "tablet square"
+  ],
+  "case_index": 5,
+  "mouse_source": "native Node.paintPath; remainder uses Qt mouse events",
+  "success": true
+}

@@ -1,0 +1,235 @@
+{
+  "runtime": "Krita 5.3.4 / native Qt 5.15.7",
+  "checks": [
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_arc_handle_edits_preserve_two_untouched_anchors",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_ellipse_arc_is_not_returned_when_arcs_disabled",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_elliptic_pressure_samples_stay_on_curve_and_keep_direction",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_flat_arcs_work_when_only_the_arc_checkbox_is_enabled",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_general_partial_ellipse_arcs",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_noisy_half_ellipses_keep_depth_in_all_directions",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_s_curve_and_straight_line_are_not_forced_into_arcs",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_standard_circles_stay_circular",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_user_flattened_u_is_elliptic_and_keeps_both_ends",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_arc_direction_and_pressure_are_retained",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_large_circle_is_subpixel_and_has_no_visible_polygon_chords",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_rotated_ellipse_stays_on_analytic_curve",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_thin_ellipse_tips_keep_the_same_chord_error_bound",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_zoom_does_not_reduce_document_precision",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_both_ends_of_both_axes_have_handles",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_center_drag_moves_shape_with_either_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_center_mode_keeps_center_for_all_four_handles",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_circle_constraint_with_either_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_consecutive_drags_do_not_drift_opposite_endpoint",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_default_keeps_opposite_endpoint_and_follows_pointer",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_drag_at_anchor_is_bounded_and_keeps_opposite_fixed",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_center_mode_survives_commits_and_moving_center",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_center_pin_only_applies_to_ellipses_when_switching_candidates",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_clicks_and_small_jitter_do_not_commit_or_move_shape",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_closed_session_ignores_deferred_drag_commit",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_default_session_has_four_axis_grips_and_uses_opposite_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_double_click_toggles_twice_without_revision_or_grip_recreation",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_drag_preserves_grab_offset_and_handles_fast_release",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_new_session_resets_to_opposite_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_double_tap_and_synthetic_mouse_do_not_toggle_twice",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_drag_commits_once_and_keeps_opposite",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_taps_far_apart_in_time_do_not_toggle",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_bad_or_small_input_is_not_corrected",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_circle_and_ellipse_with_rotation_noise_and_reversed_direction",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_disabled_shapes_never_return",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_lines_arcs_and_cubic_curves",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_rectangle_square_and_triangle",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_sensitivity_actually_changes_acceptance",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_handles_preserve_circle_and_square_constraints",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_latch_ignores_release_drift_but_allows_drawing_to_resume",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_pressure_capture_memory_is_bounded",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_subpixel_conics_keep_pressure_and_close_exactly",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_bad_coordinates_and_old_hundredfold_bug_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_exact_rectangle_remains_rectangle_at_any_angle",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_long_stroke_is_bounded_and_keeps_endpoints",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_normal_shapes_and_large_brush_guards",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_stationary_tablet_jitter_does_not_accumulate",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.HoldTests.test_deliberate_fast_long_motion_resumes_immediately",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.HoldTests.test_release_jitter_never_cancels",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.HoldTests.test_short_release_excursion_is_tolerated",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_arc_length_interpolation_ignores_drawing_speed",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_bounded_capture_keeps_pressure_aligned",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_closed_shape_starts_at_original_start_and_keeps_direction",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_pressure_reconstruction_keeps_exact_rectangle_corners",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_reversed_line_keeps_original_pressure_direction",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_simplification_keeps_pressure_extrema_on_straight_lines",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "tests": 56,
+  "failures": 0,
+  "errors_count": 0,
+  "skipped": 0,
+  "success": true
+}

@@ -32,7 +32,7 @@ def build(output):
         check=True,
     )
     manifest = {p.relative_to(source).as_posix(): digest(p) for p in files}
-    archive = output / "Tingbi-Krita-Install.zip"
+    archive = output / "QuickShape-for-Krita-Install.zip"
     # Fixed timestamps and ordering keep rebuilding the same sources reproducible.
     entries = {"tingbi/": b""}
     entries.update({p.relative_to(source).as_posix(): p.read_bytes() for p in files})
@@ -102,10 +102,10 @@ def build(output):
                 del builtins.i18n
             else:
                 builtins.i18n = previous
-    (output / "Tingbi-安装验证.json").write_text(
+    (output / "QuickShape-安装验证.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8"
     )
-    (output / "停笔成形-安装说明.txt").write_bytes(
+    (output / "停笔成型-安装说明.txt").write_bytes(
         (root / "README.zh-CN.txt").read_bytes()
     )
     print(

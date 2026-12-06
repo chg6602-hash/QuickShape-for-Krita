@@ -1,0 +1,539 @@
+{
+  "runtime": "Krita 5.3.4 / native Qt 5.15.7",
+  "checks": [
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_arc_handle_edits_preserve_two_untouched_anchors",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_ellipse_arc_is_not_returned_when_arcs_disabled",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_elliptic_pressure_samples_stay_on_curve_and_keep_direction",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_flat_arcs_work_when_only_the_arc_checkbox_is_enabled",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_general_partial_ellipse_arcs",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_noisy_half_ellipses_keep_depth_in_all_directions",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_s_curve_and_straight_line_are_not_forced_into_arcs",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_standard_circles_stay_circular",
+      "passed": true
+    },
+    {
+      "name": "test_arc_recognition.ArcRecognitionTests.test_user_flattened_u_is_elliptic_and_keeps_both_ends",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_button_press_and_window_release_still_switch_once",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_closed_editor_during_pen_contact_does_not_commit_a_choice",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_dragging_outside_cancels_and_does_not_choose_another_button",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_pen_can_finish_editing_and_synthetic_mouse_does_not_leak",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_pen_generated_mouse_events_do_not_switch_twice",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_pen_tap_switches_once_when_events_arrive_at_canvas",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_real_mouse_click_still_switches_candidates",
+      "passed": true
+    },
+    {
+      "name": "test_candidate_bar.CandidateBarTests.test_selected_background_follows_orange_and_blue_palette_changes",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_arc_direction_and_pressure_are_retained",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_large_circle_is_subpixel_and_has_no_visible_polygon_chords",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_rotated_ellipse_stays_on_analytic_curve",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_thin_ellipse_tips_keep_the_same_chord_error_bound",
+      "passed": true
+    },
+    {
+      "name": "test_curves.CurveSamplesTests.test_zoom_does_not_reduce_document_precision",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_both_ends_of_both_axes_have_handles",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_center_drag_moves_shape_with_either_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_center_mode_keeps_center_for_all_four_handles",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_circle_constraint_with_either_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_consecutive_drags_do_not_drift_opposite_endpoint",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_default_keeps_opposite_endpoint_and_follows_pointer",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_editing.EllipseEditingTests.test_drag_at_anchor_is_bounded_and_keeps_opposite_fixed",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_center_mode_survives_commits_and_moving_center",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_center_pin_only_applies_to_ellipses_when_switching_candidates",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_clicks_and_small_jitter_do_not_commit_or_move_shape",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_closed_session_ignores_deferred_drag_commit",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_default_session_has_four_axis_grips_and_uses_opposite_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_double_click_toggles_twice_without_revision_or_grip_recreation",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_drag_preserves_grab_offset_and_handles_fast_release",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_handles_follow_drag_without_recreation_or_accumulated_offset",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_new_session_resets_to_opposite_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_double_tap_and_synthetic_mouse_do_not_toggle_twice",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_drag_commits_once_and_keeps_opposite",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_drag_keeps_capture_when_events_arrive_at_canvas_and_window",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_release_drift_keeps_last_displayed_geometry",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_taps_far_apart_in_time_do_not_toggle",
+      "passed": true
+    },
+    {
+      "name": "test_ellipse_ui.EllipseUiTests.test_pen_tip_near_grip_edge_uses_larger_hit_target",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_bad_or_small_input_is_not_corrected",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_circle_and_ellipse_with_rotation_noise_and_reversed_direction",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_disabled_shapes_never_return",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_lines_arcs_and_cubic_curves",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_rectangle_square_and_triangle",
+      "passed": true
+    },
+    {
+      "name": "test_engine.RecognitionTests.test_sensitivity_actually_changes_acceptance",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_handles_preserve_circle_and_square_constraints",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_latch_ignores_release_drift_but_allows_drawing_to_resume",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_pressure_capture_memory_is_bounded",
+      "passed": true
+    },
+    {
+      "name": "test_engine.StrokeTests.test_subpixel_conics_keep_pressure_and_close_exactly",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_another_document_is_never_reactivated_by_pending_undo",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_delayed_completion_repairs_a_missing_endpoint_node",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_group_completion_repairs_after_finishing_both_undo_steps",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_missing_target_never_selects_an_unrelated_layer",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_retry_does_not_replace_a_new_valid_user_selection",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_stale_detached_active_node_is_replaced",
+      "passed": true
+    },
+    {
+      "name": "test_history.UndoSelectionTests.test_undo_and_redo_restore_the_corresponding_live_layer",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.HoldAdjustmentTests.test_ellipse_scales_rotates_and_keeps_opposite_point",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.HoldAdjustmentTests.test_line_collapse_retains_a_drawable_segment",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.HoldAdjustmentTests.test_line_keeps_other_endpoint_and_uses_frozen_fit",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.HoldAdjustmentTests.test_open_arcs_and_curves_keep_start_when_resized",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.HoldAdjustmentTests.test_rectangles_keep_opposite_corner_and_upright_orientation",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.HoldAdjustmentTests.test_release_jitter_does_not_resize_or_corrupt_baseline",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.UprightRectangleTests.test_deliberate_tilt_is_preserved",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.UprightRectangleTests.test_enabled_family_filter_is_preserved",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.UprightRectangleTests.test_near_upright_rectangles_and_squares_snap_with_noise",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.UprightRectangleTests.test_obvious_trapezoid_is_not_straightened_into_rectangle",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.UprightRectangleTests.test_slight_corner_skew_prefers_regular_upright_box",
+      "passed": true
+    },
+    {
+      "name": "test_hold_adjustment.UprightRectangleTests.test_snap_follows_document_axes_on_rotated_canvas",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_cache_preparation_defers_pending_flush_and_release",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_context_invalidation_still_consumes_physical_release",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_duplicate_mouse_events_do_not_end_tablet_gesture",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_escape_restores_original_and_owns_until_physical_release",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_failed_replacement_does_not_restart_freehand_trail",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_fast_release_before_first_flush_still_corrects_once",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_internal_source_release_bypasses_physical_capture",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_many_moves_coalesce_and_keep_source_profile_frozen",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_mouse_hold_ends_mouse_source_and_owns_drag_until_release",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_new_stroke_invalidates_retiring_hold_overlay",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_physical_release_remains_owned_during_native_render",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_pressed_pen_moves_even_when_driver_reports_zero_pressure",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_release_is_consumed_and_drift_does_not_resize",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_tab_cannot_reactivate_cancelled_hold",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_timer_latch_ends_source_and_delegates_native_preview",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_unrecognized_stroke_keeps_native_freehand_input",
+      "passed": true
+    },
+    {
+      "name": "test_hold_controller.HoldControllerTests.test_zero_pressure_moves_and_small_jitter_do_not_resize",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_bad_coordinates_and_old_hundredfold_bug_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_exact_rectangle_remains_rectangle_at_any_angle",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_long_stroke_is_bounded_and_keeps_endpoints",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_normal_shapes_and_large_brush_guards",
+      "passed": true
+    },
+    {
+      "name": "test_limits.ResourceRegressionTests.test_stationary_tablet_jitter_does_not_accumulate",
+      "passed": true
+    },
+    {
+      "name": "test_preview.NativeFrameTests.test_existing_anchor_needs_no_replay_and_rollback_uses_original_shape",
+      "passed": true
+    },
+    {
+      "name": "test_preview.NativeFrameTests.test_last_frame_is_reused_on_release_and_failure_keeps_prior_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_background_capture_restores_exact_source_history_command",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_cached_background_refreshes_brush_style_and_rejects_other_document",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_capture_failure_still_restores_source_and_reentry_guard",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_closed_ellipse_has_clear_interior_and_continuous_stroke",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_latest_frame_coalesces_and_translation_reuses_cached_geometry",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_pressure_ribbon_composites_once_without_dark_joints",
+      "passed": true
+    },
+    {
+      "name": "test_preview.PreviewTests.test_stale_retirement_cannot_hide_new_gesture",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_cache_preparation_blocks_reentrant_ui_flush",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_changed_vertex_topology_does_not_reuse_unrelated_sprite",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_ellipse_commit_uses_preview_raster_and_rebinds_cached_layer",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_ellipse_patch_edges_have_no_dark_overlap_or_white_gaps",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_ellipse_rotation_and_reshape_commit_matches_preview_compositor",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_failed_final_replay_keeps_cached_frame_and_original_anchor",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_invalid_ellipse_raster_fails_before_changing_the_document",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_line_stretch_keeps_width_and_joins_do_not_darkening",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_native_merge_null_return_resolves_result_and_preserves_metadata",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_non_normal_blending_falls_back_before_sprite_preparation",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_render_only_reads_cache_and_finish_replays_once",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_repeated_back_and_forth_never_resamples_a_previous_frame",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_rotated_line_maps_endpoints_with_unchanged_width",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_translation_reuses_original_texture_and_opacity",
+      "passed": true
+    },
+    {
+      "name": "test_raster_preview.RasterPreviewTests.test_translucent_texture_moves_without_dragging_background_pixels",
+      "passed": true
+    },
+    {
+      "name": "test_settings_action.SettingsActionTests.test_action_does_not_keep_the_startup_window_wrapper",
+      "passed": true
+    },
+    {
+      "name": "test_settings_action.SettingsActionTests.test_each_click_uses_the_current_window",
+      "passed": true
+    },
+    {
+      "name": "test_settings_action.SettingsActionTests.test_hidden_native_docker_is_shown_and_raised_by_registered_id",
+      "passed": true
+    },
+    {
+      "name": "test_settings_action.SettingsActionTests.test_no_active_window_is_a_safe_noop",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.HoldTests.test_deliberate_fast_long_motion_resumes_immediately",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.HoldTests.test_release_jitter_never_cancels",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.HoldTests.test_short_release_excursion_is_tolerated",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_arc_length_interpolation_ignores_drawing_speed",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_bounded_capture_keeps_pressure_aligned",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_closed_shape_starts_at_original_start_and_keeps_direction",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_pressure_reconstruction_keeps_exact_rectangle_corners",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_reversed_line_keeps_original_pressure_direction",
+      "passed": true
+    },
+    {
+      "name": "test_stroke_input.PressureTests.test_simplification_keeps_pressure_extrema_on_straight_lines",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "tests": 132,
+  "failures": 0,
+  "errors_count": 0,
+  "skipped": 0,
+  "success": true
+}

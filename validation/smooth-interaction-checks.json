@@ -1,0 +1,649 @@
+{
+  "checks": [
+    {
+      "name": "independent canvas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "0 preview creation does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 source pixels restored after background capture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 no brush replay during held motion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 held motion preserves source pixels and undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 line start fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node dragging does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node drag does not modify actual layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 node release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "1 preview creation does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 source pixels restored after background capture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 no brush replay during held motion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 held motion preserves source pixels and undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node dragging does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node drag does not modify actual layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 node release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "2 preview creation does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 source pixels restored after background capture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 no brush replay during held motion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 held motion preserves source pixels and undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 rectangle upright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node dragging does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node drag does not modify actual layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 node release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "2 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "3 preview creation does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 source pixels restored after background capture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 no brush replay during held motion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 held motion preserves source pixels and undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 line start fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node dragging does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node drag does not modify actual layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 node release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "4 preview creation does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 source pixels restored after background capture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 no brush replay during held motion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 held motion preserves source pixels and undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node dragging does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node drag does not modify actual layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 node release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4 one undo restores blank",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 capture established",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 pressure preview visible before release",
+      "passed": true,
+      "detail": {
+        "failed": false
+      }
+    },
+    {
+      "name": "5 preview creation does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 source pixels restored after background capture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 original undo cursor restored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 held pointer follows latest fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 no brush replay during held motion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 held motion preserves source pixels and undo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 original pressure frozen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 rectangle upright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 physical release creates editor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 finalized native pixels changed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node dragging reuses background cache",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node dragging does not replay brush",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 all grip positions follow preview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node drag does not modify actual layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 node release commits exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 complete edit has one undo command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5 one undo restores blank",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "stage": "draw",
+  "managers": 0,
+  "cases": [
+    "tablet line",
+    "tablet ellipse",
+    "tablet rectangle",
+    "mouse line",
+    "tablet circle",
+    "tablet square"
+  ],
+  "case_index": 5,
+  "mouse_source": "native Node.paintPath; remainder uses Qt mouse events",
+  "preview_geometry": {
+    "median_ms": 0.6654500029981136,
+    "p95_ms": 1.2314000632613897,
+    "max_ms": 2.1093999966979027,
+    "count": 300
+  },
+  "motion_handler": {
+    "median_ms": 0.1113000325858593,
+    "p95_ms": 0.23500004317611456,
+    "max_ms": 2.129000029526651,
+    "count": 300
+  },
+  "native_replay": {
+    "median_ms": 39.84969999874011,
+    "p95_ms": 123.27370001003146,
+    "max_ms": 123.27370001003146,
+    "count": 12
+  },
+  "background_capture": {
+    "median_ms": 192.5921999500133,
+    "p95_ms": 195.90429996605963,
+    "max_ms": 195.90429996605963,
+    "count": 6
+  },
+  "success": true
+}
