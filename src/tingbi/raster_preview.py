@@ -264,6 +264,11 @@ def prepare_sprite(canvas, form, profile, anchor, key):
         transform = CanvasTransform.current(canvas)
         paint_stroke(canvas, smooth_samples(form, profile, scale=transform.scale), profile, interactive=True)
         doc.waitForDone()
+        # Restoring a speed-sensitive preset can serialize a numeric setting
+        # as an equivalent string. Cache the restored XML for subsequent edits.
+        if 'id="speed"' in key[0]:
+            restored = Preset(app.activeWindow().activeView().currentBrushPreset())
+            key = (restored.toXML(),) + key[1:]
         if scratch.colorModel() != 'RGBA' or scratch.colorDepth() != 'U8' or 'srgb' not in scratch.colorProfile().lower():
             if not scratch.setColorSpace('RGBA', 'U8', 'sRGB-elle-V2-srgbtrc.icc'):
                 raise CacheUnavailable('无法转换笔刷缓存颜色')

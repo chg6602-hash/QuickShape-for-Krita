@@ -9,6 +9,7 @@ from krita import Krita
 from .coordinates import CanvasTransform
 from .curves import smooth_samples
 from .history import History, groups
+from .i18n import message
 from .limits import render_error
 from .stroke_input import PressureProfile
 from .tablet import active_canvas, paint_stroke, stroke_api
@@ -264,6 +265,7 @@ def replace_stroke(form, canvas, profile=None, anchor=None, interactive=False, r
     layer = doc.activeNode() if doc else None
 
     def failure(text):
+        text = message(text)
         if view:
             view.showFloatingMessage(text, QIcon(), 2400, 1)
         return Outcome(False, text)

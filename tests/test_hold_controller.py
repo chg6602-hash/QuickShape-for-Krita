@@ -28,6 +28,7 @@ class HoldControllerTests(unittest.TestCase):
             shapes = set(FAMILIES)
             sensitivity = 50
             delay_ms = 450
+            enabled = True
 
         self.canvas = QWidget()
         self.canvas.setAttribute(Qt.WA_DontShowOnScreen)
@@ -93,6 +94,32 @@ class HoldControllerTests(unittest.TestCase):
         self.owner.accept_hold()
         self.owner.update_timer.stop()
         self.owner.flush_hold()
+
+    def test_real_hold_timer_restarts_on_motion(self):
+        from PyQt5.QtCore import QEventLoop, QTimer, QElapsedTimer
+        self.owner.preferences.delay_ms = 160
+        self.owner.move(self.event(QEvent.TabletMove,(465,201)))
+        loop = QEventLoop()
+        timer = QElapsedTimer()
+        self.owner.timer.timeout.connect(loop.quit)
+        self.assertEqual(self.owner.timer.interval(),160)
+        def move():
+            self.owner.move(self.event(QEvent.TabletMove,(480,201)))
+            timer.start()
+        QTimer.singleShot(80, move)
+        QTimer.singleShot(800, loop.quit)
+        loop.exec_()
+        self.assertTrue(timer.isValid())
+        self.assertGreaterEqual(timer.elapsed(),150)
+        self.assertTrue(self.stroke.native_finished)
+        self.finish.assert_called_once()
+
+    def test_disable_before_timeout_skips_recognition(self):
+        self.owner.preferences.enabled = False
+        self.owner.accept_hold()
+        self.finish.assert_not_called()
+        self.assertFalse(self.stroke.native_finished)
+        self.assertFalse(self.owner.eventFilter(self.canvas,self.event(QEvent.TabletMove)))
 
     def test_timer_latch_ends_source_and_delegates_native_preview(self):
         self.latch()

@@ -3,6 +3,7 @@
 from krita import DockWidgetFactory, DockWidgetFactoryBase, Extension, Krita
 from PyQt5.QtCore import QTimer
 from . import runtime
+from .i18n import tr
 from .controller import Controller
 from .preferences import Preferences
 from .ui import ShapePanel
@@ -20,12 +21,14 @@ class TingbiExtension(Extension):
         QTimer.singleShot(0, runtime.owner.attach_window)
 
     def createActions(self, window):
-        action = window.createAction(
-            "tingbi_show_panel", "停笔成型：识别设置", "tools/scripts"
-        )
+        label = tr("停笔成型：识别设置")
+        action = window.createAction("tingbi_show_panel", label, "tools/scripts")
         # createActions receives a temporary LibKis Window wrapper. Keeping it
         # in a callback can outlive its C++ object after startup.
         action.triggered.connect(self.show_panel)
+        action.setText(label)
+        action.setToolTip(label)
+        action.setStatusTip(label)
         QTimer.singleShot(0, runtime.owner.attach_window)
 
     def show_panel(self, checked=False):

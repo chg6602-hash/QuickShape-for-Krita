@@ -10,8 +10,9 @@ from PyQt5 import sip
 from PyQt5.QtCore import QCoreApplication, QEvent, QPoint, QPointF, Qt
 from PyQt5.QtGui import QTabletEvent, QEnterEvent, QMouseEvent
 from PyQt5.QtWidgets import QApplication, QComboBox
-from krita import Krita
+from krita import Krita, Preset
 from . import runtime
+from .replay import replay_preset
 
 _last_timestamp = 100
 _stroke_api = None
@@ -145,7 +146,6 @@ def paint_stroke(canvas, samples, profile, interactive=False):
         controller.tools.current() if controller else "KritaShape/KisToolBrush"
     )
     switched = previous_tool != "KritaShape/KisToolBrush"
-    pressed = False
     smoothing = None
     smoothing_index = 0
 
@@ -221,20 +221,16 @@ def paint_stroke(canvas, samples, profile, interactive=False):
             raise RuntimeError("当前画布没有可用笔刷")
         # The source pen is already in proximity. Re-entering proximity here
         # resets Krita's active-input state and can discard all move events.
-        pressed = True
-        send(QEvent.TabletPress, samples[0], True)
-        # Direct native continuation bypasses shortcut matching and compression.
-        for sample in samples[1:]:
-            send(QEvent.TabletMove, sample, True)
-        send(QEvent.TabletRelease, samples[-1], False)
-        pressed = False
-    finally:
-        if pressed:
-            # Always terminate a partially replayed stroke before recovery.
+        resource = app.activeWindow().activeView().currentBrushPreset()
+        with replay_preset(Preset(resource)):
             try:
+                send(QEvent.TabletPress, samples[0], True)
+                for sample in samples[1:]:
+                    send(QEvent.TabletMove, sample, True)
+            finally:
+                # End the stroke before restoring the original sensor curves.
                 send(QEvent.TabletRelease, samples[-1], False)
-            except RuntimeError:
-                pass
+    finally:
         if smoothing is not None:
             try:
                 smoothing.setCurrentIndex(smoothing_index)

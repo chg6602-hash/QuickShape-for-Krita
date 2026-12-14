@@ -113,6 +113,7 @@ class Controller(QObject):
         self.actions = set()
         self.windows = {}
         self.timer = QTimer(self)
+        self.timer.setTimerType(Qt.PreciseTimer)
         self.timer.setSingleShot(True)
         self.timer.timeout.connect(self.accept_hold)
         self.update_timer = QTimer(self)
@@ -203,6 +204,8 @@ class Controller(QObject):
                 self.end(event)
                 self.held_tablet=None
             return True
+        if not self.preferences.enabled:
+            return False
         if self._replaying:
             if kind==QEvent.KeyPress and event.key()==Qt.Key_Escape:
                 if self.capture:self.cancel_hold()
@@ -261,6 +264,8 @@ class Controller(QObject):
         return float(event.pressure()) if stroke.tablet else 1.0
 
     def begin(self, widget, event):
+        if not self.preferences.enabled:
+            return
         if not isinstance(widget, QWidget) or widget.metaObject().className() not in (
             "KisOpenGLCanvas2",
             "KisQPainterCanvas",
@@ -349,7 +354,8 @@ class Controller(QObject):
 
     def accept_hold(self):
         stroke = self.capture
-        if not stroke or stroke.native_finished or not self.context_valid(stroke):
+        if (not self.preferences.enabled or not stroke or stroke.native_finished
+                or not self.context_valid(stroke)):
             return
         inverse, ok = stroke.matrix.inverted()
         origin, unit = inverse.map(QPointF()), inverse.map(QPointF(1, 0))

@@ -175,13 +175,25 @@ class EllipseUiTests(unittest.TestCase):
         self.double_click()
         self.assertTrue(self.editor.center_anchor)
         self.assertTrue(grip.center_anchor)
-        self.assertIn("已启用", grip.toolTip())
+        from tingbi.i18n import tr
+        self.assertIn(tr("圆心基准已启用"), grip.toolTip())
         self.assertIs(grip, self.grip("center"))
         self.double_click()
         self.assertFalse(self.editor.center_anchor)
         self.assertFalse(grip.center_anchor)
         self.assertEqual(self.revisions, [])
         self.assertEqual(self.editor.form, self.form)
+
+    def test_circle_center_double_click_switches_anchor_both_ways(self):
+        self.editor.close()
+        circle = Form("ellipse", family="circle", center=self.form.center, rx=92, ry=92)
+        self.editor = EditSession(self, self.canvas, circle, [circle])
+        QApplication.processEvents()
+        self.double_click()
+        self.assertTrue(self.editor.center_anchor)
+        self.double_click()
+        self.assertFalse(self.editor.center_anchor)
+        self.assertEqual(self.revisions, [])
 
     def test_center_mode_survives_commits_and_moving_center(self):
         self.double_click()

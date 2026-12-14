@@ -2,12 +2,13 @@
 
 import time
 
-from PyQt5.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, QTimer
+from PyQt5.QtCore import QSignalBlocker, QEvent, QPoint, QPointF, QRectF, Qt, QTimer
 from PyQt5.QtGui import QPainter, QPalette, QPen, QColor, QPainterPath
 from PyQt5.QtWidgets import (
     QApplication,
     QButtonGroup,
     QCheckBox,
+    QSpinBox,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -24,6 +25,8 @@ from PyQt5.QtWidgets import (
 from krita import DockWidget
 from . import runtime
 from .model import FAMILIES
+from .i18n import tr
+from .preferences import MIN_DELAY, MAX_DELAY
 from .render import painter_path, canvas_image, preview_background, preview_style
 from .preview import stroke_path, NativeFrames
 from .raster_preview import RasterFrames, CacheUnavailable
@@ -34,82 +37,153 @@ from .pen import router
 class ShapePanel(DockWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("停笔成型")
         self.setObjectName("tingbi_panel")
         self.options = runtime.controller().preferences
         body = QWidget(self)
         content = QVBoxLayout(body)
-        content.setContentsMargins(12, 12, 12, 12)
-        content.setSpacing(12)
-        content.addWidget(QLabel("识别形状"))
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(12)
-        grid.setVerticalSpacing(9)
-        self.checks = {}
-        for i, (key, label) in enumerate(FAMILIES.items()):
-            box = QCheckBox(label, body)
-            box.setObjectName("tingbi_shape_" + key)
-            box.setChecked(key in self.options.shapes)
-            box.toggled.connect(self._save_shapes)
-            self.checks[key] = box
-            grid.addWidget(box, i // 2, i % 2)
-        content.addLayout(grid)
-        divider = QFrame(body)
-        divider.setFrameShape(QFrame.HLine)
-        divider.setFrameShadow(QFrame.Sunken)
-        content.addWidget(divider)
-        heading = QHBoxLayout()
-        heading.addWidget(QLabel("灵敏度"))
-        heading.addStretch()
-        self.readout = QLabel()
-        self.readout.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        heading.addWidget(self.readout)
-        content.addLayout(heading)
+        content.setContentsMargins(10, 10, 10, 10)
+        content.setSpacing(8)
+        self.enabled_box = QCheckBox(body)
+        self.enabled_box.setObjectName("tingbi_enabled")
+        self.enabled_box.toggled.connect(lambda value: self.options.update(enabled=value))
+        content.addWidget(self.enabled_box)
+
+        def heading():
+            row = QHBoxLayout()
+            label = QLabel(body)
+            label.setWordWrap(True)
+            row.addWidget(label, 1)
+            content.addLayout(row)
+            return row, label
+
+        row, self.delay_label = heading()
+        self.delay = QSpinBox(body)
+        self.delay.setObjectName("tingbi_hold_delay_ms")
+        self.delay.setRange(MIN_DELAY, MAX_DELAY)
+        self.delay.setSingleStep(25)
+        self.delay.setKeyboardTracking(False)
+        self.delay.setFocusPolicy(Qt.StrongFocus)
+        self.delay.valueChanged.connect(lambda value: self.options.update(delay_ms=value))
+        row.addWidget(self.delay)
+        self.delay_label.setBuddy(self.delay)
+
+        self.delay_slider = QSlider(Qt.Horizontal, body)
+        self.delay_slider.setObjectName("tingbi_hold_slider")
+        self.delay_slider.setRange(MIN_DELAY, MAX_DELAY)
+        self.delay_slider.setSingleStep(25)
+        self.delay_slider.setPageStep(100)
+        self.delay_slider.valueChanged.connect(lambda value: self.options.update(delay_ms=value))
+        content.addWidget(self.delay_slider)
+        row, self.sense_label = heading()
+        self.readout = QLabel(body)
+        row.addWidget(self.readout)
         self.slider = QSlider(Qt.Horizontal, body)
         self.slider.setObjectName("tingbi_sensitivity")
         self.slider.setRange(0, 100)
-        self.slider.setValue(self.options.sensitivity)
-        self.slider.setAccessibleName("识别灵敏度")
-        self.slider.setToolTip(
-            "较低：等待更久、形状要求更严格\n较高：更快成形、允许更不规则的笔画"
-        )
-        self.slider.valueChanged.connect(
-            lambda value: self.options.update(sensitivity=value)
-        )
+        self.slider.valueChanged.connect(lambda value: self.options.update(sensitivity=value))
+        self.sense_label.setBuddy(self.slider)
         content.addWidget(self.slider)
         extremes = QHBoxLayout()
-        extremes.addWidget(QLabel("严谨"))
+        self.strict, self.lenient = QLabel(body), QLabel(body)
+        extremes.addWidget(self.strict)
         extremes.addStretch()
-        extremes.addWidget(QLabel("宽松"))
+        extremes.addWidget(self.lenient)
         content.addLayout(extremes)
-        self.hint = QLabel(
-            "停住片刻自动成形，保持按下可拖动调整。\n抬笔后编辑节点 · Tab 切换 · Esc 取消\n取消所有勾选可暂停识别。",
-            body,
-        )
+        divider = QFrame(body)
+        divider.setFrameShape(QFrame.HLine)
+        content.addWidget(divider)
+        self.shape_label = QLabel(body)
+        self.shape_label.setWordWrap(True)
+        content.addWidget(self.shape_label)
+        self.grid = QGridLayout()
+        self.grid.setHorizontalSpacing(10)
+        self.grid.setVerticalSpacing(7)
+        self.checks = {}
+        for key in FAMILIES:
+            box = QCheckBox(body)
+            box.setObjectName("tingbi_shape_" + key)
+            box.toggled.connect(self._save_shapes)
+            self.checks[key] = box
+        content.addLayout(self.grid)
+        self.hint = QLabel(body)
         self.hint.setWordWrap(True)
         content.addWidget(self.hint)
         content.addStretch()
-        scroll = QScrollArea(self)
-        scroll.setFrameShape(QFrame.NoFrame)
-        scroll.setWidgetResizable(True)
-        scroll.setWidget(body)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.setWidget(scroll)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setFrameShape(QFrame.NoFrame)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setWidget(body)
+        self.setWidget(self.scroll_area)
+        self._columns = 0
+        self.scroll_area.viewport().installEventFilter(self)
+        self._translate()
         self.options.changed.connect(self._sync)
         self._sync()
 
     def _save_shapes(self):
         self.options.update(shapes=[k for k, w in self.checks.items() if w.isChecked()])
 
-    def _sync(self):
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Resize and hasattr(self, "_columns"):
+            self._layout_shapes()
+        return super().eventFilter(obj, event)
+
+    def _layout_shapes(self):
+        # Long translations and narrow docks get a single column. The last
+        # option spans both columns so its label never squeezes the first four.
+        boxes = list(self.checks.values())
+        required = sum(max(b.sizeHint().width() for b in boxes[i:-1:2]) for i in (0, 1))
+        columns = 2 if self.scroll_area.viewport().width() >= required + 32 else 1
+        if self._columns == columns:
+            return
+        self._columns = columns
+        while self.grid.count():
+            self.grid.takeAt(0)
+        for i, box in enumerate(boxes):
+            span = columns if i == len(boxes) - 1 else 1
+            self.grid.addWidget(box, i // columns, i % columns, 1, span)
+
+    def _translate(self):
+        self.setWindowTitle(tr("停笔成型"))
+        self.enabled_box.setText(tr("启用停笔成型"))
+        self.delay_label.setText(tr("停笔识别时间"))
+        self.delay.setSuffix(" " + tr("毫秒"))
+        for widget in (self.delay, self.delay_slider):
+            widget.setAccessibleName(tr("停笔识别时间"))
+            widget.setToolTip(tr("笔尖按住不动多久后识别形状"))
+        self.sense_label.setText(tr("灵敏度"))
+        self.slider.setAccessibleName(tr("灵敏度"))
+        self.slider.setToolTip(tr("仅调节形状容差，不改变停笔时间。"))
+        self.strict.setText(tr("严谨"))
+        self.lenient.setText(tr("宽松"))
+        self.shape_label.setText(tr("识别形状"))
         for key, box in self.checks.items():
-            box.blockSignals(True)
-            box.setChecked(key in self.options.shapes)
-            box.blockSignals(False)
-        self.slider.blockSignals(True)
-        self.slider.setValue(self.options.sensitivity)
-        self.slider.blockSignals(False)
-        self.readout.setText(str(self.options.sensitivity))
+            box.setText(tr(FAMILIES[key]))
+        self._layout_shapes()
+
+    def _sync(self):
+        options = self.options
+        for key, box in self.checks.items():
+            with QSignalBlocker(box):
+                box.setChecked(key in options.shapes)
+        with QSignalBlocker(self.enabled_box):
+            self.enabled_box.setChecked(options.enabled)
+        for widget, value in ((self.delay, options.delay_ms), (self.delay_slider, options.delay_ms),
+                              (self.slider, options.sensitivity)):
+            with QSignalBlocker(widget):
+                widget.setValue(value)
+        self.readout.setText(str(options.sensitivity))
+        if not options.enabled:
+            hint = tr("识别已关闭，形状选择已保留。")
+        elif not options.shapes:
+            hint = tr("请至少勾选一种形状。")
+        else:
+            hint = "\n".join((
+                tr("停笔后拖动调整，抬笔后编辑节点。"),
+                tr("双击圆或椭圆圆心切换固定点"),
+                tr("Tab 切换 · Esc 取消"),
+            ))
+        self.hint.setText(hint)
 
     def canvasChanged(self, canvas):
         pass
@@ -161,13 +235,14 @@ class CandidateBar(RoundedSurface):
         self.group = QButtonGroup(self)
         self.group.setExclusive(True)
         for i, form in enumerate(candidates):
-            button = CandidateButton(form.label, self)
+            label = tr(form.label)
+            button = CandidateButton(label, self)
             button.setCheckable(True)
             button.setFocusPolicy(Qt.NoFocus)
-            button.setAccessibleName("选择" + form.label)
+            button.setAccessibleName(tr("选择{}").format(label))
             button.setMinimumHeight(28)
             button.setMinimumWidth(
-                max(44, button.fontMetrics().horizontalAdvance(form.label) + 20)
+                max(44, button.fontMetrics().horizontalAdvance(label) + 20)
             )
             button.clicked.connect(lambda checked=False, index=i: choose(index))
             self.group.addButton(button, i)
@@ -175,8 +250,8 @@ class CandidateBar(RoundedSurface):
         close = QToolButton(self)
         self.close_button = close
         close.setIcon(self.style().standardIcon(QStyle.SP_TitleBarCloseButton))
-        close.setToolTip("结束形状编辑")
-        close.setAccessibleName("结束形状编辑")
+        close.setToolTip(tr("结束形状编辑"))
+        close.setAccessibleName(tr("结束形状编辑"))
         close.setFocusPolicy(Qt.NoFocus)
         close.setAutoRaise(True)
         close.clicked.connect(finish)
@@ -473,7 +548,7 @@ class Grip(QWidget):
         self.setFocusPolicy(Qt.NoFocus)
         self.setCursor(Qt.SizeAllCursor)
         self.setAttribute(Qt.WA_TabletTracking,True)
-        self.setToolTip("移动形状" if key == "center" else "调整形状")
+        self.setToolTip(tr("移动形状" if key == "center" else "调整形状"))
         self.move_to(point)
         self.raise_()
 
@@ -503,11 +578,11 @@ class Grip(QWidget):
         self.center_anchor = enabled
         if self.toggle_anchor:
             self.setToolTip(
-                "圆心基准已启用 · 双击取消；拖动移动形状"
+                tr("圆心基准已启用") + " · " + tr("双击取消，拖动移动形状")
                 if enabled
-                else "拖动移动形状 · 双击以圆心为缩放基准"
+                else tr("拖动移动形状，双击以圆心为缩放基准")
             )
-            self.setAccessibleName("圆心基准已启用" if enabled else "对侧顶点基准")
+            self.setAccessibleName(tr("圆心基准已启用" if enabled else "对侧顶点基准"))
         self.update()
 
     def _press(self, event):
