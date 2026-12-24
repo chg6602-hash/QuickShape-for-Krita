@@ -331,7 +331,7 @@ def recognize(points, allowed=None, sensitivity=50, axis_angle=0.0):
     xmin, xmax = min(p[0] for p in sample), max(p[0] for p in sample)
     ymin, ymax = min(p[1] for p in sample), max(p[1] for p in sample)
     size = math.hypot(xmax - xmin, ymax - ymin)
-    if size < 24:
+    if not math.isfinite(size) or size < 24:
         return []
     origin = ((xmin + xmax) / 2, (ymin + ymax) / 2)
     normalized = [
@@ -371,27 +371,33 @@ def recognize(points, allowed=None, sensitivity=50, axis_angle=0.0):
         ]
         if m.distance(ends[0], normalized[0]) > m.distance(ends[1], normalized[0]):
             ends.reverse()
-        candidates.append(Form("line", vertices=ends))
-        half, general = _half_ellipse(normalized), _open_ellipse(normalized)
-        # Tiny residual gains do not justify distorting a regular half ellipse.
-        if general is not None and (
-            half is None
-            or _error(general, normalized, False) + 0.003
-            < _error(half, normalized, False)
-        ):
-            candidates.append(general)
-        elif half is not None:
-            candidates.append(half)
-        candidates.append(_endpoint_arc(normalized))
-        candidates.append(_curve(normalized))
-    candidates.append(_polygon(normalized, closed))
+        # A straight stroke can jitter, but deliberate retracing is not a line.
+        travel = sum(abs(b - a) for a, b in zip(positions, positions[1:]))
+        if "line" in allowed and abs(positions[-1] - positions[0]) >= 0.8 * travel:
+            candidates.append(Form("line", vertices=ends))
+        if "arc" in allowed:
+            half, general = _half_ellipse(normalized), _open_ellipse(normalized)
+            # Tiny residual gains do not justify distorting a regular half ellipse.
+            if general is not None and (
+                half is None
+                or _error(general, normalized, False) + 0.003
+                < _error(half, normalized, False)
+            ):
+                candidates.append(general)
+            elif half is not None:
+                candidates.append(half)
+            candidates.append(_endpoint_arc(normalized))
+        if "curve" in allowed:
+            candidates.append(_curve(normalized))
+    if allowed.intersection({"polygon", "triangle"}):
+        candidates.append(_polygon(normalized, closed))
     threshold = 0.013 + 0.00055 * max(0, min(100, sensitivity))
     ranked = []
     for f in candidates:
         if f is None or f.family not in allowed:
             continue
         error = _error(f, normalized, closed)
-        if error > threshold:
+        if not math.isfinite(error) or error > threshold:
             continue
         penalty = {
             "curve": 0.014,

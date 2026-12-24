@@ -31,6 +31,8 @@ class History:
         return self.view.selectionModel().currentIndex().row()
 
     def token(self, row):
+        if row < 0 or row >= self.view.model().rowCount():
+            return None
         if row == 0:
             return 0
         model = self.view.model()
@@ -56,6 +58,8 @@ class History:
             raise RuntimeError("撤销目标画布已切换")
         self.document.waitForDone()
         settle(min(10, wait_ms))
+        if Krita.instance().activeDocument() != self.document:
+            raise RuntimeError("Document changed during undo")
         if row < 0 or row >= self.view.model().rowCount():
             raise RuntimeError("撤销历史已变化")
         # Invoke the model's native slot directly. Changing its selection model
@@ -110,6 +114,44 @@ class Group:
         return None
 
 
+def locate_groups(history, groups):
+    """Resolve spans together, reading each undo-model row at most once."""
+    if not groups:
+        return []
+    if len(groups) == 1:
+        return [groups[0].locate(history)]
+
+    spans = [None] * len(groups)
+    unresolved = {}
+    shortest = min(group.length for group in groups)
+    for index, group in enumerate(groups):
+        unresolved.setdefault(group.end_token, []).append(index)
+
+    tokens = {}
+
+    def token(row):
+        if row not in tokens:
+            tokens[row] = history.token(row)
+        return tokens[row]
+
+    for end in range(history.view.model().rowCount() - 1, shortest - 1, -1):
+        end_token = token(end)
+        matches = unresolved.pop(end_token, None)
+        if matches is None:
+            continue
+        for index in matches:
+            group = groups[index]
+            start = end - group.length
+            if start >= 0 and token(start) == group.start_token:
+                spans[index] = start, end
+            else:
+                # A repeated token is only valid if its start also matches.
+                unresolved.setdefault(end_token, []).append(index)
+        if not unresolved:
+            break
+    return spans
+
+
 class StrokeGroups:
     def __init__(self):
         self.busy = False
@@ -139,10 +181,14 @@ class StrokeGroups:
         if group.end_token is None or group.start_token is None:
             raise RuntimeError("原生撤销历史缺少命令标识")
         # Old groups on a discarded redo branch are removed by token validation.
+        current_groups = [g for g in self.groups if g.document == history.document]
+        valid = {
+            id(g)
+            for g, span in zip(current_groups, locate_groups(history, current_groups))
+            if span is not None
+        }
         self.groups = [
-            g
-            for g in self.groups
-            if g.document != history.document or g.locate(history)
+            g for g in self.groups if g.document != history.document or id(g) in valid
         ]
         if group.length > 1:
             self.groups.append(group)
@@ -153,6 +199,8 @@ class StrokeGroups:
         if self.busy:
             return
         document = Krita.instance().activeDocument()
+        if document is None or not any(g.document == document for g in self.groups):
+            return
         QTimer.singleShot(0, lambda: self._complete(direction, document))
         # Some builds finish native undo through a postponed image-lock job.
         # A second, idempotent completion observes the actual finished cursor.
@@ -165,14 +213,14 @@ class StrokeGroups:
             or Krita.instance().activeDocument() != document
         ):
             return
+        current_groups = [g for g in reversed(self.groups) if g.document == document]
+        if not current_groups:
+            return
         try:
             history = History(document)
             document.waitForDone()
             current = history.cursor()
-            for group in reversed(self.groups):
-                if group.document != document:
-                    continue
-                span = group.locate(history)
+            for group, span in zip(current_groups, locate_groups(history, current_groups)):
                 if span and span[0] < current < span[1]:
                     self.busy = True
                     try:

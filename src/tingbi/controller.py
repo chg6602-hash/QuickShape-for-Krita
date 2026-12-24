@@ -1,6 +1,22 @@
 """Observe an ordinary stroke, latch a fit, and replace only its own command."""
 
 import time
+from PyQt5 import sip
+
+
+def guarded(fn):
+    def run(self, *args):
+        try:
+            return fn(self, *args)
+        except Exception:
+            traceback.print_exc()
+            try:
+                self.invalidate()
+            except Exception:
+                traceback.print_exc()
+            return False
+    return run
+
 import math
 import traceback
 from dataclasses import dataclass, replace
@@ -46,7 +62,7 @@ class Capture:
     adjustments: object = None
     pointer: tuple = None
     current: object = None
-    native_finished: bool = False
+    samples_frozen: bool = False
     released: bool = False
     live_anchor: object = None
     applied: object = None
@@ -186,24 +202,31 @@ class Controller(QObject):
         self.handoff_preview = None
 
     def shutdown(self):
+        self.held_tablet = None
         self.invalidate()
         QApplication.instance().removeEventFilter(self)
 
+    @guarded
     def eventFilter(self, watched, event):
         # Return before asking Qt about widgets for unrelated events. Qt can
         # re-enter this application filter while its UI lazily creates objects.
         kind = event.type()
         if kind not in INPUT or self._source_release:
             return False
-        # Physical continuation remains owned even while the native preview
-        # pumps its guarded event loop. The internal source release is exempt.
+        # Suppress drag samples only. Krita must receive the real release.
         if self.held_tablet is not None and kind in PRESSES | MOVES | RELEASES:
-            matches=(kind in TABLET)==self.held_tablet
-            if matches and kind in MOVES and self.capture:self.move(event)
-            elif matches and kind in RELEASES:
+            matches = (kind in TABLET) == self.held_tablet
+            if matches and kind in RELEASES:
+                self.held_tablet = None
                 self.end(event)
-                self.held_tablet=None
-            return True
+                return False
+            if matches and kind in PRESSES:
+                self.held_tablet = None
+                self.invalidate()
+            else:
+                if matches and self.capture and kind in MOVES:
+                    self.move(event)
+                return True
         if not self.preferences.enabled:
             return False
         if self._replaying:
@@ -217,7 +240,7 @@ class Controller(QObject):
         try:
             if kind == QEvent.KeyPress:
                 if event.key() == Qt.Key_Escape and (self.capture or self.editor):
-                    if self.capture and self.capture.native_finished:
+                    if self.capture and self.capture.samples_frozen:
                         self.cancel_hold()
                     elif self.editor:
                         self.editor.cancel_drag()
@@ -226,6 +249,7 @@ class Controller(QObject):
                     return True
                 if (
                     self.capture
+                    and self.capture.samples_frozen
                     and self.capture.candidates
                     and not self.capture.cancelled
                     and not self.capture.failed
@@ -296,11 +320,7 @@ class Controller(QObject):
         transform = CanvasTransform.current(widget)
         if transform is None or not transform.usable():
             return
-        try:
-            history = History(doc)
-            baseline = history.token(history.cursor())
-        except RuntimeError:
-            return
+        baseline = None
         stroke = Capture(
             widget,
             doc,
@@ -334,7 +354,7 @@ class Controller(QObject):
         stroke.timestamp = (
             int(event.timestamp()) if hasattr(event, "timestamp") else stroke.timestamp
         )
-        if stroke.native_finished:
+        if stroke.samples_frozen:
             if (
                 not stroke.cancelled
                 and not stroke.failed
@@ -352,9 +372,10 @@ class Controller(QObject):
             stroke.anchor = point
             self.timer.start(self.preferences.delay_ms)
 
+    @guarded
     def accept_hold(self):
         stroke = self.capture
-        if (not self.preferences.enabled or not stroke or stroke.native_finished
+        if (not self.preferences.enabled or not stroke or stroke.samples_frozen
                 or not self.context_valid(stroke)):
             return
         inverse, ok = stroke.matrix.inverted()
@@ -377,32 +398,25 @@ class Controller(QObject):
             HoldAdjustment(form, stroke.pointer) for form in candidates
         ]
         stroke.current = candidates[0]
-        # Mark ownership before dispatching the internal release. Replays bypass
-        # this observer, while subsequent hardware input remains consumed.
-        stroke.native_finished = True
+        history = History(stroke.document)
+        row = history.cursor()
+        if row < 0:
+            return
+        stroke.baseline = history.token(row)
+        if stroke.baseline is None:
+            return
+        stroke.samples_frozen = True  # input samples frozen, source still open
         self.held_tablet = stroke.tablet
-        self.pending_hold = stroke
-        self._replaying = True
-        try:
-            self._source_release=True
-            finish_source_stroke(
-                stroke.canvas, stroke.pointer, stroke.profile, stroke.tablet
-            )
-        except Exception:
-            stroke.native_finished = False
-            stroke.candidates = None
-            self.held_tablet = None
-            self.pending_hold = None
-            raise
-        finally:
-            self._source_release=False
-            self._replaying = False
-        self.update_timer.start(40)
+        self.queue_hold(stroke)
 
     def context_valid(self, stroke):
+        if sip.isdeleted(stroke.canvas) or not stroke.canvas.isVisible():
+            return False
         app = Krita.instance()
         doc = app.activeDocument()
-        node = doc.activeNode() if doc else None
+        if doc is None or doc != stroke.document:
+            return False
+        node = doc.activeNode()
         if doc != stroke.document or node is None or node.uniqueId() != stroke.layer:
             return False
         transform = CanvasTransform.current(stroke.canvas)
@@ -422,7 +436,7 @@ class Controller(QObject):
             label="原始轨迹",
             vertices=list(stroke.profile.points),
         )
-        self.pending_hold=stroke
+        self.pending_hold = stroke
         self.update_timer.start(0)
 
     def end(self, event):
@@ -432,87 +446,57 @@ class Controller(QObject):
         self.timer.stop()
         self.capture = None
         self.held_tablet = None
-        if not stroke.native_finished:
+        if not stroke.samples_frozen:
             return
         stroke.released = True
         if stroke.failed or (stroke.cancelled and not self.pending_hold):
             return
         self.pending_hold = stroke
-        self.update_timer.start(0)
+        self.update_timer.start(35)
 
+    @guarded
     def flush_hold(self):
         stroke = self.pending_hold
         if stroke is None or stroke.failed:
             return
-        if self.preview is not None and self.preview.rendering:
+        if self._replaying or (self.preview is not None and self.preview.rendering):
             self.update_timer.start(16)
             return
-        if not self.context_valid(stroke):
-            stroke.failed = True
-            self.pending_hold = None
+        self.pending_hold = None
+        if stroke.cancelled or not self.context_valid(stroke):
             self._clear_preview()
             return
-        if not stroke.preview_ready:
-            try:
-                stroke.document.waitForDone()
-                history = History(stroke.document)
-                before = history.find(stroke.baseline)
-                if before is None or history.cursor() != before + 1:
-                    stroke.failed = True
-                    self.pending_hold = None
-                    return
-            except RuntimeError:
-                stroke.failed = True
-                self.pending_hold = None
-                return
         form = stroke.current
+        if not stroke.released:
+            if not stroke.preview_ready:
+                self.preview = Preview(stroke.canvas)
+                self.preview.begin_outline()
+                stroke.preview_ready = True
+            self.preview.display(form, stroke.pointer)
+            return
+        revision = self.revision
         self._replaying = True
         try:
-            if not stroke.released and not stroke.cancelled:
-                if not stroke.preview_ready:
-                    self.preview = Preview(stroke.canvas)
-                    try:
-                        self.preview.begin(form, stroke.profile)
-                    except Exception:
-                        print("[停笔成型] 预览缓存失败\n" + traceback.format_exc())
-                        stroke.failed = True
-                        self.pending_hold = None
-                        self._clear_preview()
-                        return
-                    stroke.preview_ready = True
-                self.preview.display(form, stroke.pointer)
-                stroke.applied = form
-                return
-            if stroke.cancelled:
-                if self.preview is not None:
-                    result=self.preview.rollback()
-                    if result and result.ok:stroke.live_anchor=result.anchor
-                self.pending_hold=None
+            stroke.document.waitForDone()
+            if revision != self.revision or not self.context_valid(stroke):
                 self._clear_preview()
                 return
-            if not stroke.cancelled:
-                if self.preview is not None and self.preview.active:
-                    result=self.preview.finish(form)
-                else:
-                    result = replace_stroke(form,stroke.canvas,stroke.profile,stroke.live_anchor)
-                if not result.ok:
-                    stroke.failed = True
-                    self.pending_hold = None
-                    self._clear_preview()
-                    return
-                stroke.live_anchor = result.anchor
-                stroke.applied = form
-            if stroke.released or stroke.cancelled:
-                self.pending_hold = None
-            if stroke.released and not stroke.cancelled:
-                self.anchor = stroke.live_anchor
-                self.editor = EditSession(
-                    self, stroke.canvas, form, self.hold_candidates(stroke)
-                )
-                if self.preview:
-                    self.preview.retire(delete=True)
-                    self.handoff_preview = self.preview
-                    self.preview = None
+            history = History(stroke.document)
+            row = history.cursor()
+            if row < 1 or history.token(row - 1) != stroke.baseline:
+                self._clear_preview()
+                return
+            result = replace_stroke(form, stroke.canvas, stroke.profile, stroke.live_anchor)
+            if not result.ok or revision != self.revision:
+                stroke.failed = True
+                self._clear_preview()
+                return
+            self.anchor = stroke.live_anchor = result.anchor
+            stroke.applied = form
+            self.editor = EditSession(self, stroke.canvas, form, self.hold_candidates(stroke))
+            if self.preview:
+                self.preview.retire(delete=True)
+                self.handoff_preview, self.preview = self.preview, None
         finally:
             self._replaying = False
 

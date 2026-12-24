@@ -337,6 +337,13 @@ class Preview(QWidget):
         if self.geometry().getRect() != geometry:
             self.setGeometry(*geometry)
 
+    def begin_outline(self):
+        self.cancel()
+        self.profile = None
+        self.frozen = False
+        self.active = True
+        self.position()
+
     def begin(self, form, profile, anchor=None):
         self.generation += 1
         self.retiring = False
@@ -480,7 +487,8 @@ class Preview(QWidget):
         return False
 
     def _retired(self, generation):
-        if generation == self.generation and self.retiring:
+        from PyQt5 import sip
+        if not sip.isdeleted(self) and generation == self.generation and self.retiring:
             delete = self.delete_on_retire
             self.cancel(preserve_cache=not delete)
             if delete:
@@ -779,7 +787,7 @@ class EditSession:
             if not self.dragging:
                 anchor = self.owner.anchor
                 try:
-                    self.preview.begin(self.form, anchor.profile, anchor)
+                    self.preview.begin_outline()
                 except Exception:
                     self.owner.finish_edit()
                     return

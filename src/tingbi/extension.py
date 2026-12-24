@@ -29,7 +29,11 @@ class TingbiExtension(Extension):
         action.setText(label)
         action.setToolTip(label)
         action.setStatusTip(label)
-        QTimer.singleShot(0, runtime.owner.attach_window)
+        # Krita may create actions for an existing window before setup().
+        # In that case setup() schedules the initial attach itself.
+        owner = runtime.owner
+        if owner is not None:
+            QTimer.singleShot(0, owner.attach_window)
 
     def show_panel(self, checked=False):
         window = Krita.instance().activeWindow()

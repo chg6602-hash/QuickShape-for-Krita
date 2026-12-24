@@ -59,7 +59,7 @@ class HoldControllerTests(unittest.TestCase):
             patch("tingbi.controller.finish_source_stroke")
         )
         self.history = self.stack.enter_context(patch("tingbi.controller.History"))
-        self.history.return_value.find.return_value = 0
+        self.history.return_value.token.return_value = 0
         self.history.return_value.cursor.return_value = 1
         self.replace = self.stack.enter_context(
             patch("tingbi.controller.replace_stroke")
@@ -111,25 +111,25 @@ class HoldControllerTests(unittest.TestCase):
         loop.exec_()
         self.assertTrue(timer.isValid())
         self.assertGreaterEqual(timer.elapsed(),150)
-        self.assertTrue(self.stroke.native_finished)
-        self.finish.assert_called_once()
+        self.assertTrue(self.stroke.samples_frozen)
+        self.finish.assert_not_called()
 
     def test_disable_before_timeout_skips_recognition(self):
         self.owner.preferences.enabled = False
         self.owner.accept_hold()
         self.finish.assert_not_called()
-        self.assertFalse(self.stroke.native_finished)
+        self.assertFalse(self.stroke.samples_frozen)
         self.assertFalse(self.owner.eventFilter(self.canvas,self.event(QEvent.TabletMove)))
 
     def test_timer_latch_ends_source_and_delegates_native_preview(self):
         self.latch()
-        self.finish.assert_called_once()
-        self.assertTrue(self.stroke.native_finished)
+        self.finish.assert_not_called()
+        self.assertTrue(self.stroke.samples_frozen)
         self.assertTrue(self.stroke.preview_ready)
         self.assertIsNone(self.stroke.live_anchor)
         self.assertFalse(self.stroke.released)
         self.assertEqual(self.replace.call_count, 0)
-        self.preview.return_value.begin.assert_called_once()
+        self.preview.return_value.begin_outline.assert_called_once()
         self.editor.assert_not_called()
 
     def test_many_moves_coalesce_and_keep_source_profile_frozen(self):
@@ -148,7 +148,7 @@ class HoldControllerTests(unittest.TestCase):
         self.owner.update_timer.stop()
         self.owner.flush_hold()
         self.assertEqual(self.replace.call_count, 0)
-        self.preview.return_value.begin.assert_called_once()
+        self.preview.return_value.begin_outline.assert_called_once()
         self.assertEqual(
             self.stroke.current.vertices[0], self.stroke.candidates[0].vertices[0]
         )
@@ -159,7 +159,7 @@ class HoldControllerTests(unittest.TestCase):
         self.owner.update_timer.stop()
         self.owner.flush_hold()
         fitted = self.stroke.current
-        self.assertTrue(
+        self.assertFalse(
             self.owner.eventFilter(
                 self.canvas, self.event(QEvent.TabletRelease, (507, 267), 0)
             )
@@ -167,8 +167,8 @@ class HoldControllerTests(unittest.TestCase):
         self.owner.update_timer.stop()
         self.owner.flush_hold()
         self.assertEqual(self.stroke.current, fitted)
-        self.assertEqual(self.replace.call_count, 0)
-        self.preview.return_value.finish.assert_called_once()
+        self.replace.assert_called_once()
+        self.preview.return_value.finish.assert_not_called()
         self.editor.assert_called_once()
         self.assertIsNone(self.owner.held_tablet)
 
@@ -196,13 +196,13 @@ class HoldControllerTests(unittest.TestCase):
     def test_mouse_hold_ends_mouse_source_and_owns_drag_until_release(self):
         self.stroke.tablet = False
         self.latch()
-        self.assertFalse(self.finish.call_args.args[-1])
+        self.finish.assert_not_called()
         before = self.stroke.current.vertices[0]
         self.assertTrue(
             self.owner.eventFilter(self.canvas, self.event(QEvent.MouseMove))
         )
         self.assertEqual(self.stroke.current.vertices[0], before)
-        self.assertTrue(
+        self.assertFalse(
             self.owner.eventFilter(self.canvas, self.event(QEvent.MouseButtonRelease))
         )
         self.owner.update_timer.stop()
@@ -215,7 +215,7 @@ class HoldControllerTests(unittest.TestCase):
         self.assertTrue(
             self.owner.eventFilter(self.canvas, self.event(QEvent.TabletMove))
         )
-        self.assertTrue(
+        self.assertFalse(
             self.owner.eventFilter(self.canvas, self.event(QEvent.TabletRelease))
         )
         self.assertIsNone(self.owner.held_tablet)
@@ -249,7 +249,7 @@ class HoldControllerTests(unittest.TestCase):
         )
         self.replace.assert_not_called()
         self.preview.return_value.cancel.assert_called_once()
-        self.assertTrue(
+        self.assertFalse(
             self.owner.eventFilter(self.canvas, self.event(QEvent.TabletRelease))
         )
         self.editor.assert_not_called()
@@ -267,7 +267,7 @@ class HoldControllerTests(unittest.TestCase):
         self.owner._replaying=True
         try:
             self.assertTrue(self.owner.eventFilter(self.canvas,self.event(QEvent.TabletMove)))
-            self.assertTrue(self.owner.eventFilter(self.canvas,self.event(QEvent.TabletRelease,pressure=0)))
+            self.assertFalse(self.owner.eventFilter(self.canvas,self.event(QEvent.TabletRelease,pressure=0)))
             self.assertTrue(self.stroke.released)
             self.assertIsNone(self.owner.held_tablet)
         finally:self.owner._replaying=False
@@ -292,7 +292,7 @@ class HoldControllerTests(unittest.TestCase):
     def test_unrecognized_stroke_keeps_native_freehand_input(self):
         with patch("tingbi.controller.recognition.recognize", return_value=[]):
             self.owner.accept_hold()
-        self.assertFalse(self.stroke.native_finished)
+        self.assertFalse(self.stroke.samples_frozen)
         self.assertIsNone(self.owner.held_tablet)
         self.finish.assert_not_called()
 
@@ -324,3 +324,21 @@ class HoldControllerTests(unittest.TestCase):
         self.owner.invalidate()
         self.assertIsNone(self.owner.handoff_preview)
         self.preview.return_value.cancel.assert_called_once()
+
+    def test_history_changed_before_release(self):
+        self.latch()
+        self.owner.eventFilter(self.canvas,self.event(QEvent.TabletRelease))
+        self.history.return_value.token.return_value = 5
+        self.owner.flush_hold()
+        self.replace.assert_not_called()
+
+    def test_no_history_on_ordinary_release(self):
+        self.owner.eventFilter(self.canvas,self.event(QEvent.TabletRelease))
+        self.history.assert_not_called()
+        self.replace.assert_not_called()
+
+    def test_exception_in_timer(self):
+        self.history.side_effect = RuntimeError("test")
+        self.owner.accept_hold()
+        self.assertIsNone(self.owner.capture)
+        self.replace.assert_not_called()

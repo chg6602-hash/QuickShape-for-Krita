@@ -157,5 +157,19 @@ class StrokeTests(unittest.TestCase):
         self.assertEqual(moved.rx, 80)
 
 
+class LineRecognitionTests(unittest.TestCase):
+    def test_retraced_line_is_not_straightened(self):
+        points = [(x, 0) for x in (*range(101), *range(99, 29, -1), *range(31, 121))]
+        self.assertEqual(recognize(points, {"line"}), [])
+
+    def test_line_only_skips_disabled_fits(self):
+        from unittest.mock import patch
+
+        points = [(x, 0.3 * math.sin(x)) for x in range(120)]
+        with patch("tingbi.recognition._open_ellipse", side_effect=AssertionError):
+            for stroke in (points, points[::-1]):
+                self.assertEqual(recognize(stroke, {"line"})[0].family, "line")
+
+
 if __name__ == "__main__":
     unittest.main()
